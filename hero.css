@@ -146,3 +146,14 @@ html { scroll-behavior: smooth }
     pointer-events: none;
   }
 }
+
+/* Keep navigation and the scroll cue visible on short landscape screens. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .stage { min-height: 320px; padding-block: 3svh }
+  .identity h1 { font-size: min(10vw, 16svh); margin-bottom: 2svh }
+  .identity p { font-size: 20px }
+  .identity div { font-size: 13px; max-width: 46vw }
+  .mast nav { font-size: 13px }
+  .talk { padding: 7px 12px }
+  .baseline { font-size: 10px }
+}
