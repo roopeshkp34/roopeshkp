@@ -1,0 +1,184 @@
+(() => {
+  const hero = document.querySelector('#hero');
+  const stage = hero.querySelector('.stage');
+  const intro = hero.querySelector('.intro');
+  const baseline = hero.querySelector('.baseline');
+  const clock = hero.querySelector('time');
+  const format = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
+  });
+  const tick = () => clock.textContent = format.format(new Date()) + ' IST';
+  tick();
+  setInterval(tick, 15000);
+
+  const canvas = document.querySelector('#network');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  hero.classList.add('enhanced');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const { sin, cos, PI } = Math;
+  const tau = PI * 2;
+  const stars = Array.from({length: 460}, () => [Math.random(), Math.random(), Math.random()]);
+  // Wrap strands around a trefoil, using its tangent to orient each cross section.
+  const steps = 240;
+  const strands = Array.from({length: 68}, (_, j) => {
+    const radius = .57 + .12 * sin(j * 12.3);
+    return Array.from({length: steps}, (_, i) => {
+      const t = tau * i / steps;
+      const a = tau * j / 68 + t * 3;
+      const dx = cos(t) + 4*cos(2*t);
+      const dy = -sin(t) + 4*sin(2*t);
+      const dz = 3*cos(3*t);
+      const len = Math.hypot(dx,dy);
+      const slope = Math.atan2(dz,len);
+      const u = radius * cos(a), v = radius * sin(a);
+      return [
+        sin(t) + 2*sin(2*t) + (dy*u - dx*v*sin(slope))/len,
+        cos(t) - 2*cos(2*t) - (dx*u + dy*v*sin(slope))/len,
+        sin(3*t) + v*cos(slope)
+      ];
+    });
+  });
+
+  let w, h, narrow, pointerX = 0, pointerY = 0, yaw = 0, pitch = 0;
+  let frame, last = 0, visible = true;
+  function request() {
+    if (visible && !frame) frame = requestAnimationFrame(draw);
+  }
+  function resize() {
+    w = stage.clientWidth;
+    h = stage.clientHeight;
+    narrow = w/h <= .8;
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = w*ratio;
+    canvas.height = h*ratio;
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    request();
+  }
+  function draw(now) {
+    frame = null;
+    const still = reduced.matches;
+    if (!still) request();
+    if (!still && now-last < 30 && scrollY === 0) return;
+    last = now;
+    const travel = hero.offsetHeight - h;
+    const p = travel > 0 ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
+    const t = still ? 0 : now/1000;
+    const zoom = p*p;
+    intro.style.transform = 'scale(' + (1+zoom*3) + ')';
+    intro.style.opacity = Math.max(0,1-p*1.9);
+    baseline.style.opacity = Math.max(0,1-p*4);
+    baseline.inert = p > .25;
+    yaw += (pointerX-yaw)*.06;
+    pitch += (pointerY-pitch)*.06;
+    const angle = .24 + .21*sin(t*.35) + yaw + p*1.6;
+    const tilt = .38 + .16*sin(t*.29) + pitch;
+    const scale = Math.min(w*(narrow ? .122 : .065), h*(narrow ? .062 : .106))*(1+zoom*4);
+    const cx = w*(narrow ? .5 : .74-.24*p);
+    const cy = h*(narrow ? .665-.165*p : .51);
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.fillStyle = '#a2ffe5';
+    for (const [x,y,r] of stars) {
+      ctx.globalAlpha = r*.55;
+      ctx.fillRect((x-.5)*scale*11,(y-.5)*scale*10,1.6*r,1.6*r);
+    }
+    ctx.rotate(-.37 + .13*sin(t*.3) + p);
+    ctx.globalCompositeOperation = 'lighter';
+    const glow = ctx.createRadialGradient(0,0,0,0,0,scale*4);
+    glow.addColorStop(0,'#10665b');
+    glow.addColorStop(1,'#00202100');
+    ctx.globalAlpha = .21;
+    ctx.fillStyle = glow;
+    ctx.fillRect(-4*scale,-4*scale,8*scale,8*scale);
+    const ca=cos(angle), sa=sin(angle), ct=cos(tilt), st=sin(tilt);
+    const stride = narrow ? 2 : 1;
+    for (let j=0; j<strands.length; j+=stride) {
+      const strand = strands[j];
+      ctx.strokeStyle = j%5 ? '#39eabd' : '#90eafa';
+      ctx.fillStyle = '#acffef';
+      ctx.lineWidth = j%8 ? .65 : 1.1;
+      const pulse = Math.floor((t*25+j*17)%steps);
+      for (let i=0; i<=steps; i++) {
+        const [x,y,z] = strand[i%steps];
+        const depth = z*ca-x*sa;
+        const d = depth*ct+y*st;
+        const k = scale*10/(10-d);
+        const X = (x*ca+z*sa)*k, Y = (y*ct-depth*st)*k;
+        if (i) ctx.lineTo(X,Y);
+        if (i%12===0) {
+          ctx.globalAlpha = (.21+.055*d)*(j%8 ? 1 : 2);
+          if (i) ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(X,Y);
+        }
+        if (i%4===0) {
+          ctx.globalAlpha = .46+.15*d;
+          ctx.fillRect(X,Y,1.35,1.35);
+        }
+        if (j%6===0 && i===pulse) {
+          ctx.globalAlpha = .95;
+          ctx.fillRect(X-1.6,Y-1.6,3.2,3.2);
+          ctx.globalAlpha = .16;
+          ctx.fillRect(X-4,Y-4,8,8);
+        }
+      }
+    }
+    ctx.restore();
+  }
+  stage.addEventListener('pointermove', e => {
+    if (reduced.matches || e.pointerType !== 'mouse') return;
+    pointerX = (e.clientX/w-.5)*.55;
+    pointerY = (e.clientY/h-.5)*.45;
+  });
+  reduced.addEventListener('change', () => {
+    yaw = pitch = pointerX = pointerY = 0;
+    resize();
+  });
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    request();
+  }).observe(hero);
+  resize();
+})();
+
+// Drive the handoff and reading highlight directly from the scroll position.
+(() => {
+  const about = document.querySelector('#about');
+  const statement = about.querySelector('.statement');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 481px)');
+  const words = statement.textContent.trim().split(/\s+/);
+  const spans = words.map((word, i) => {
+    const span = document.createElement('span');
+    span.textContent = word;
+    if (i < words.length - 2) span.style.color = 'inherit';
+    return span;
+  });
+  statement.replaceChildren(...spans.flatMap(span => [span, ' ']));
+  const clamp = x => Math.max(0, Math.min(x, 1));
+  let pending = false, previous = -1;
+  function update() {
+    pending = false;
+    const {top} = about.getBoundingClientRect();
+    const height = window.innerHeight;
+    const progress = motion.matches ? clamp(1 - top / height) : 1;
+    if (progress === previous) return;
+    previous = progress;
+    about.style.setProperty('--veil', .85 * progress);
+    const read = clamp((progress - .09) / .85);
+    spans.forEach((span, i) => {
+      const light = clamp((read * (words.length + 3) - i) / 4);
+      span.style.opacity = .52 + .48 * light;
+    });
+  }
+  function schedule() {
+    if (!pending) requestAnimationFrame(update);
+    pending = true;
+  }
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  motion.addEventListener('change', schedule);
+  update();
+})();

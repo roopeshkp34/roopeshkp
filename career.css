@@ -1,0 +1,86 @@
+.career {
+  --mint: #65ffd2;
+  --rule: #263238;
+  background: #080b0f;
+  color: #f3f4f6;
+  display: grid;
+  grid-template-columns: 41% 53%;
+  gap: 6%;
+  padding: clamp(70px,12svh,150px) 7vw;
+  font: 400 clamp(17px,1.35vw,22px)/1.55 var(--sans);
+  align-items: start;
+}
+.career h2, .timeline h3 {
+  margin: 0;
+  font-size: clamp(44px,6vw,110px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1.05;
+}
+#skills {
+  background: radial-gradient(ellipse at 23% 60%,#0b2426,transparent 42%),#080b0f;
+  min-height: 95svh;
+  align-content: center;
+}
+.stack-visual svg { display: block; width: 100%; max-height: 54svh; margin: 3svh auto 0 }
+.stack-visual use { stroke: #517774; transform-box: fill-box }
+.stack-visual use.lit { stroke: var(--mint); filter: drop-shadow(0 0 9px #65ffd26b); transform: translateY(-18px) }
+.stack-visual use.above { transform: translateY(-28px) }
+.career summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.career summary::-webkit-details-marker { display: none }
+.career summary::after { content: '+'; font: 300 24px var(--sans); color: var(--mint) }
+.career details[open] > summary::after { transform: rotate(45deg) }
+.career details[open] > summary, .career summary:hover { color: var(--mint) }
+.toolkit details { border-top: 1px solid var(--rule) }
+.toolkit details:last-child { border-bottom: 1px solid var(--rule) }
+.toolkit summary { font-size: clamp(23px,2.3vw,40px); letter-spacing: -.04em; padding: .55em 0 }
+.toolkit ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 7px }
+.toolkit li { font: 400 13px var(--mono); background: #152327; color: #cbf0e8; padding: 6px 10px; border-radius: 4px }
+.career p { color: #b6c2ca; margin: 1em 0 1.4em; max-width: 48ch }
+#experience { border-top: 1px solid var(--rule); background: #06090b }
+.career-heading { position: sticky; top: 13svh }
+.year { color: #65ffd2; font-size: 14vw; letter-spacing: -.09em; line-height: 1; margin: 6svh 0 0 -.04em }
+.timeline { position: relative; padding-left: clamp(32px,4vw,80px) }
+.track { position: absolute; top: 11px; left: 0; width: 2px; height: 100%; background: var(--rule) }
+.track::after { content: ''; display: block; height: 100%; background: var(--mint); transform-origin: top; transform: scaleY(var(--progress,0)) }
+.timeline article { padding-bottom: clamp(70px,14svh,180px); position: relative }
+.timeline article:last-child { padding-bottom: 0 }
+.period { font: 14px/22px var(--mono); color: #abbac3 }
+.period::before {
+  content: ''; position: absolute; top: 5px; left: calc(-1 * clamp(32px,4vw,80px) - 5px);
+  height: 12px; width: 12px; background: #526168; border-radius: 50%;
+  box-shadow: 0 0 0 6px #06090b;
+}
+.current .period { color: var(--mint) }
+.visited .period::before { background: var(--mint) }
+.current .period::before { box-shadow: 0 0 0 6px #123b35,0 0 26px #65ffd299 }
+.timeline h3 { font-size: clamp(32px,3.65vw,74px); margin: .45em 0 .2em }
+.position { font-size: 1.12em; letter-spacing: -.03em }
+.timeline summary { width: fit-content; color: var(--mint); font-size: 16px }
+.timeline ul { font-size: .92em; padding-left: 1.1em; color: #bdcad0 }
+.timeline li { margin-bottom: .6em }
+.timeline li::marker { color: var(--mint) }
+@media (prefers-reduced-motion: no-preference) {
+  .stack-visual use, .career summary::after { transition: transform .45s ease, stroke .3s }
+  .career details[open] > :not(summary), .year.changed { animation: enter-career .38s ease-out }
+  @keyframes enter-career { from { opacity: .3; transform: translateY(12px) } }
+}
+@media (max-width: 800px) {
+  .career { grid-template-columns: 100%; gap: 36px; padding-inline: 6vw }
+  .stack-visual { display: flex; align-items: center; justify-content: space-between }
+  .stack-visual svg { width: 46%; max-height: 190px; margin: 0 }
+  .career-heading { position: static }
+  .year { display: none }
+  .timeline article { padding-bottom: 75px }
+}
+@media (max-width: 360px) {
+  .mast nav { gap: 2.5vw }
+  .talk span { display: none }
+}
