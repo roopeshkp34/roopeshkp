@@ -50,35 +50,53 @@
     h = stage.clientHeight;
     narrow = w/h <= .8;
     travel = Math.max(0, hero.offsetHeight - h);
-    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2400000 / (w*h)));
+    previousProgress = undefined;
+    lastPaint = 0;
+    canvas.style.transformOrigin = narrow ? "50% 66.5%" : "";
+    const ratio = Math.min(devicePixelRatio, narrow ? 1.5 : 2, Math.sqrt(2400000 / (w*h)));
     canvas.width = w*ratio;
     canvas.height = h*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
     request();
   }
-  let previousProgress;
+  let previousProgress, lastPaint = 0, phase = 0;
   function draw(now) {
     frame = null;
     const still = reduced.matches;
     if (!still) request();
 
     const p = !still && travel > 0 ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
-    const t = still ? 0 : now/1000;
+    const moving = p !== previousProgress;
     const zoom = p*p;
-    if (p !== previousProgress) {
+    if (moving) {
+      // Zoom the phone canvas on the compositor. Keep its drawing surface
+      // fixed so a swipe never magnifies the cost of drawing each strand.
+      canvas.style.transform = narrow && p > 0
+        ? `translate3d(0,${-16.5*p}%,0) rotate(${p}rad) scale(${1+zoom*4})`
+        : '';
       previousProgress = p;
       intro.style.transform = 'scale(' + (1+zoom*3) + ')';
       intro.style.opacity = Math.max(0,1-p*1.9);
       baseline.style.opacity = Math.max(0,1-p*4);
       baseline.inert = p > .25;
     }
+    // While swiping, reuse the last network frame. Resume its internal
+    // motion without jumping ahead by the duration of the swipe.
+    if (narrow && !still && lastPaint && (moving || p === 1)) {
+      lastPaint = now;
+      return;
+    }
+    if (!still && lastPaint) phase += Math.min(now - lastPaint, 50) / 1000;
+    const t = still ? 0 : phase;
+    lastPaint = now;
+    const turn = narrow ? 0 : p;
     yaw += (pointerX-yaw)*.06;
     pitch += (pointerY-pitch)*.06;
-    const angle = .24 + .21*sin(t*.35) + yaw + p*1.6;
+    const angle = .24 + .21*sin(t*.35) + yaw + turn*1.6;
     const tilt = .38 + .16*sin(t*.29) + pitch;
-    const scale = Math.min(w*(narrow ? .122 : .065), h*(narrow ? .062 : .106))*(1+zoom*4);
+    const scale = Math.min(w*(narrow ? .122 : .065), h*(narrow ? .062 : .106))*(narrow ? 1 : 1+zoom*4);
     const cx = w*(narrow ? .5 : .74-.24*p);
-    const cy = h*(narrow ? .665-.165*p : .51);
+    const cy = h*(narrow ? .665 : .51);
     ctx.clearRect(0,0,w,h);
     ctx.save();
     ctx.translate(cx,cy);
@@ -87,7 +105,7 @@
       ctx.globalAlpha = r*.55;
       ctx.fillRect((x-.5)*scale*11,(y-.5)*scale*10,1.6*r,1.6*r);
     }
-    ctx.rotate(-.37 + .13*sin(t*.3) + p);
+    ctx.rotate(-.37 + .13*sin(t*.3) + turn);
     ctx.globalCompositeOperation = 'lighter';
     const glow = ctx.createRadialGradient(0,0,0,0,0,scale*4);
     glow.addColorStop(0,'#10665b');

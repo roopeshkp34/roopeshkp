@@ -43,10 +43,11 @@
 .work-art .bars { stroke-width: 15; stroke-dasharray: 210 }
 .work-art .routes { stroke-width: 3; stroke-dasharray: 10 14 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-active .lift { animation: hoverArt 4s ease-in-out infinite alternate }
-  .is-active .routes { animation: signal 1s linear infinite }
-  .is-active .scan { animation: scanPage 3s ease-in-out infinite alternate }
-  .is-active .bars { animation: measure 4s ease-in-out infinite alternate }
+  .work-panel .lift { animation: hoverArt 4s ease-in-out infinite alternate }
+  .work-panel .routes { animation: signal 1s linear infinite }
+  .work-panel .scan { animation: scanPage 3s ease-in-out infinite alternate }
+  .work-panel .bars { animation: measure 4s ease-in-out infinite alternate }
+  .work-panel:not(.is-active) :is(.lift, .routes, .scan, .bars) { animation-play-state: paused }
 }
 @keyframes hoverArt { to { transform: translateY(-24px) } }
 @keyframes signal { to { stroke-dashoffset: -48 } }

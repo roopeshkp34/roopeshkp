@@ -6,9 +6,10 @@
   function animateVisiblePanels() {
     pending = false;
     const boxes = panels.map(panel => panel.getBoundingClientRect());
+    const illustrations = panels.map(panel => panel.querySelector('.work-art').getBoundingClientRect());
     panels.forEach((panel, i) => {
-      const start = Math.max(0, boxes[i].top);
-      const end = Math.min(innerHeight, boxes[i].bottom, boxes[i+1]?.top ?? Infinity);
+      const start = Math.max(0, illustrations[i].top);
+      const end = Math.min(innerHeight, illustrations[i].bottom, boxes[i+1]?.top ?? Infinity);
       panel.classList.toggle('is-active', visible && end > start);
     });
   }
