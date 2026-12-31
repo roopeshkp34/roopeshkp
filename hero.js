@@ -20,12 +20,12 @@
   const tau = PI * 2;
   const stars = Array.from({length: 460}, () => [Math.random(), Math.random(), Math.random()]);
   // Wrap strands around a trefoil, using its tangent to orient each cross section.
-  const steps = 240;
-  const strands = Array.from({length: 68}, (_, j) => {
+  const steps = 192;
+  const strands = Array.from({length: 48}, (_, j) => {
     const radius = .57 + .12 * sin(j * 12.3);
     return Array.from({length: steps}, (_, i) => {
       const t = tau * i / steps;
-      const a = tau * j / 68 + t * 3;
+      const a = tau * j / 48 + t * 3;
       const dx = cos(t) + 4*cos(2*t);
       const dy = -sin(t) + 4*sin(2*t);
       const dz = 3*cos(3*t);
@@ -41,7 +41,7 @@
   });
 
   let w, h, narrow, pointerX = 0, pointerY = 0, yaw = 0, pitch = 0;
-  let frame, last = 0, visible = true;
+  let frame, visible = true, travel = 0;
   function request() {
     if (visible && !frame) frame = requestAnimationFrame(draw);
   }
@@ -49,26 +49,29 @@
     w = stage.clientWidth;
     h = stage.clientHeight;
     narrow = w/h <= .8;
-    const ratio = Math.min(devicePixelRatio, 2);
+    travel = Math.max(0, hero.offsetHeight - h);
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2400000 / (w*h)));
     canvas.width = w*ratio;
     canvas.height = h*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
     request();
   }
+  let previousProgress;
   function draw(now) {
     frame = null;
     const still = reduced.matches;
     if (!still) request();
-    if (!still && now-last < 30 && scrollY === 0) return;
-    last = now;
-    const travel = hero.offsetHeight - h;
-    const p = travel > 0 ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
+
+    const p = !still && travel > 0 ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
     const t = still ? 0 : now/1000;
     const zoom = p*p;
-    intro.style.transform = 'scale(' + (1+zoom*3) + ')';
-    intro.style.opacity = Math.max(0,1-p*1.9);
-    baseline.style.opacity = Math.max(0,1-p*4);
-    baseline.inert = p > .25;
+    if (p !== previousProgress) {
+      previousProgress = p;
+      intro.style.transform = 'scale(' + (1+zoom*3) + ')';
+      intro.style.opacity = Math.max(0,1-p*1.9);
+      baseline.style.opacity = Math.max(0,1-p*4);
+      baseline.inert = p > .25;
+    }
     yaw += (pointerX-yaw)*.06;
     pitch += (pointerY-pitch)*.06;
     const angle = .24 + .21*sin(t*.35) + yaw + p*1.6;
@@ -99,7 +102,7 @@
       ctx.strokeStyle = j%5 ? '#39eabd' : '#90eafa';
       ctx.fillStyle = '#acffef';
       ctx.lineWidth = j%8 ? .65 : 1.1;
-      const pulse = Math.floor((t*25+j*17)%steps);
+      const pulse = Math.floor((t*20+j*17)%steps);
       for (let i=0; i<=steps; i++) {
         const [x,y,z] = strand[i%steps];
         const depth = z*ca-x*sa;
@@ -108,7 +111,7 @@
         const X = (x*ca+z*sa)*k, Y = (y*ct-depth*st)*k;
         if (i) ctx.lineTo(X,Y);
         if (i%12===0) {
-          ctx.globalAlpha = (.21+.055*d)*(j%8 ? 1 : 2);
+          ctx.globalAlpha = (.28+.07*d)*(j%8 ? 1 : 2);
           if (i) ctx.stroke();
           ctx.beginPath();
           ctx.moveTo(X,Y);
@@ -135,8 +138,11 @@
   reduced.addEventListener('change', () => {
     yaw = pitch = pointerX = pointerY = 0;
     resize();
+    if (!visible && reduced.matches) draw(0);
   });
-  new ResizeObserver(resize).observe(stage);
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(stage);
+  sizes.observe(hero);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     request();

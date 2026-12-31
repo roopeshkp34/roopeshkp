@@ -21,11 +21,13 @@
   function render() {
     pending = false;
     const top = timeline.getBoundingClientRect().top;
-    const length = roles.at(-1).offsetTop;
+    if (top > innerHeight || top + timeline.offsetHeight < 0) return;
+    const offsets = roles.map(role => role.offsetTop);
+    const length = offsets.at(-1);
     const distance = Math.max(0, Math.min(length, innerHeight * .38 - top - 11));
     track.style.height = length + 'px';
     track.style.setProperty('--progress', length ? distance / length : 0);
-    const index = roles.findLastIndex(role => role.offsetTop <= distance);
+    const index = offsets.findLastIndex(offset => offset <= distance);
     if (active === index || index < 0) return;
     active = index;
     roles.forEach((role, i) => {

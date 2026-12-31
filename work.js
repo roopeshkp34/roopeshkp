@@ -1,17 +1,37 @@
 (() => {
   const panels = [...document.querySelectorAll('.work-panel')];
   const dialogs = panels.map(panel => panel.querySelector('dialog'));
-  const visibility = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.classList.toggle('is-active', entry.isIntersecting);
+  // Sticky panels remain in the viewport even when a later panel covers them.
+  let visible = false, pending = false;
+  function animateVisiblePanels() {
+    pending = false;
+    const boxes = panels.map(panel => panel.getBoundingClientRect());
+    panels.forEach((panel, i) => {
+      const start = Math.max(0, boxes[i].top);
+      const end = Math.min(innerHeight, boxes[i].bottom, boxes[i+1]?.top ?? Infinity);
+      panel.classList.toggle('is-active', visible && end > start);
+    });
+  }
+  function schedule() {
+    if (visible && !pending) {
+      pending = true;
+      requestAnimationFrame(animateVisiblePanels);
     }
-  });
-  // A tall panel must finish scrolling before its successor can cover it.
-  const sizes = new ResizeObserver(entries => {
-    for (const {target} of entries) {
-      target.style.top = Math.min(0, window.innerHeight - target.offsetHeight) + 'px';
-    }
-  });
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    animateVisiblePanels();
+  }).observe(document.querySelector('#projects'));
+  window.addEventListener('scroll', schedule, {passive:true});
+  function fitPanels() {
+    const heights = panels.map(panel => panel.offsetHeight);
+    panels.forEach((panel, i) => {
+      panel.style.setProperty('--pin', Math.min(0, innerHeight - heights[i]) + 'px');
+    });
+    schedule();
+  }
+  window.addEventListener('resize', fitPanels);
+  const sizes = new ResizeObserver(fitPanels);
   function openCase(index) {
     dialogs[index].showModal();
     dialogs[index].scrollTop = 0;
@@ -25,7 +45,6 @@
         panel.previousElementSibling.scrollIntoView({behavior: 'instant'});
       }
     });
-    visibility.observe(panel);
     sizes.observe(panel);
     panel.querySelector('.work-copy button').onclick = () => openCase(index);
     panel.querySelector('.next-case').onclick = () => {
