@@ -80,3 +80,53 @@ body:has(dialog[open]) { overflow: hidden }
   .work-body h2 { align-self: end }
   .work-copy { align-self: start }
 }
+
+/* Interactive sample receipt */
+.live-demo { color: var(--accent); margin-left: 1.2em; font-size: 16px; white-space: nowrap }
+.live-demo:hover { color: white; text-decoration: underline }
+.split-demo {
+  display: grid; place-items: center; mask-image: none;
+  background: radial-gradient(ellipse closest-side,#ffb78120,transparent);
+  height: auto; max-height: none; padding: 16px 0;
+}
+.receipt {
+  width: min(82%, 400px); padding: 30px; color: #241911;
+  font: 14px/1.6 var(--mono); background: #fff5e6;
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
+  border-block: 6px dotted #221810;
+  box-shadow: inset 0 0 18px #a8631b18;
+}
+.receipt-head,.items div,.total,.people,.receipt output {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.receipt-head,.total { font: 600 26px var(--sans); letter-spacing: -.05em }
+.receipt-head span { font: 12px var(--mono); letter-spacing: normal }
+.items { position: relative; padding: 18px 0; margin: 14px 0; border-block: 1px dashed #9e8f78 }
+.people { margin: 24px 0 12px; gap: 4px }
+.receipt button { background: transparent; color: inherit; font-size: 14px; padding: 10px 0; margin: 0; flex: 1; border: 1px solid #b6a897 }
+.receipt button[aria-pressed=true] { background: #241911; color: #fff5e6 }
+.receipt button:focus-visible { outline-color: #b84b00 }
+.receipt output { justify-content: space-around; font-weight: 600; font-size: 16px }
+.receipt .rescan { display: block; margin: 12px auto 0; padding: 6px 12px; border: none }
+@media (prefers-reduced-motion: no-preference) {
+  .scanning .items::after {
+    content: ''; position: absolute; inset: 0 -10px auto; height: 2px;
+    background: #f06a10; box-shadow: 0 0 12px #f06a10; animation: read-bill .95s ease-in-out forwards;
+  }
+  .scanning .items div, .receipt output span { animation: receipt-in .33s ease-out both }
+  .scanning .items div:nth-child(2) { animation-delay: .26s }
+  .scanning .items div:nth-child(3) { animation-delay: .52s }
+  .scanning output span { animation-delay: .84s }
+  @keyframes read-bill { 90% { opacity: 1 } to { top: 100%; opacity: 0 } }
+  @keyframes receipt-in { from { opacity: .2; transform: translateY(7px) } }
+}
+@media (max-width: 760px), (max-height: 690px) {
+  .receipt { width: min(100%,340px); padding: 14px 18px 8px; font-size: 12px }
+  .items { margin: 7px 0; padding: 6px 0 }
+  .receipt-head,.total { font-size: 21px }
+  .people { margin: 10px 0 5px }
+  .receipt .rescan { margin-top: 2px }
+  .receipt output { font-size: 14px }
+  .live-demo { margin-left: 10px; font-size: 14px }
+  #splitspot + article .work-copy button { padding-inline: 14px; font-size: 14px }
+}

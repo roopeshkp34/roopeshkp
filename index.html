@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Roopesh KP — Backend Engineer</title>
+<title>Roopesh KP — Senior Backend &amp; AI Engineer</title>
+<meta name="description" content="Roopesh KP builds Python backends, AI workflows and real-time systems. Explore SplitSpot, trade finance automation and streaming services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,8 +36,8 @@
     <div class="intro">
       <div class="identity">
         <h1>Roopesh <br>KP<span>.</span></h1>
-        <p>Backend Engineer</p>
-        <div>Distributed systems &amp; AI infrastructure</div>
+        <p>Senior Backend &amp; AI Engineer</p>
+        <div>Python, distributed systems and real-time applications</div>
       </div>
     </div>
     <div class="baseline">
@@ -54,8 +55,8 @@
   </div>
   <p class="statement">I build the systems behind the screen. I want the next engineer on call to understand my code at 3 AM.</p>
   <div class="bio-details">
-    <p>For 5+ years, I’ve built backend systems in Python, from secure file pipelines at ActionFi Technologies to real-time services at Genpro Research.</p>
-    <p>Today I’m a Senior Software Engineer at <strong>Thoughtminds</strong>. I build AI workflows that help trade finance teams verify customers and flag potential fraud.</p>
+    <p>For 5+ years, I’ve built backend systems in Python, from secure file pipelines at ActionFi Technologies to real-time services at GenPro Research.</p>
+    <p>Today I’m a Senior Software Engineer at <strong>ThoughtMinds</strong>. I build AI workflows for trade finance teams. I also built SplitSpot, which turns a receipt photo into a shared bill.</p>
   </div>
   <div class="bio-links">
     <a href="#projects">Explore my work <span>↓</span></a>
@@ -68,6 +69,157 @@
   <a href="#experience"><strong>4</strong>Companies</a>
   <a href="#genpro"><strong>50<span>%</span></strong>Less time to deploy</a>
   <a href="#dsur"><strong>≈30<span>h</span></strong>Saved monthly on reports</a>
+</section>
+
+
+<section id="projects" aria-label="Selected work">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
+        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
+      </pattern>
+      <g id="tile">
+        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
+        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
+      </g>
+    </defs>
+  </svg>
+  <div id="splitspot" class="work-anchor"></div>
+  <article class="work-panel" style="--accent: #ffb781" aria-labelledby="splitspot-title">
+    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#splitspot" aria-label="SplitSpot" aria-current="true"></a><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#streaming" aria-label="Real-Time Data Streaming"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a></nav><span>01 / 04</span></header>
+    <div class="work-body">
+      <h2 id="splitspot-title">SplitSpot</h2>
+      <div class="work-art split-demo" role="group" aria-label="Interactive example of a shared café receipt">
+        <div class="receipt">
+          <div class="receipt-head">SplitSpot <span>Sample bill</span></div>
+          <div class="items">
+            <div>2 × Coffee <span>$8.00</span></div>
+            <div>1 × Sandwich <span>$9.50</span></div>
+            <div>1 × Cake <span>$5.50</span></div>
+          </div>
+          <div class="total">Total <span>$23.00</span></div>
+          <div class="people" role="group" aria-label="Number of people">
+            <button aria-pressed="false">2 people</button>
+            <button aria-pressed="true">3 people</button>
+            <button aria-pressed="false">4 people</button>
+          </div>
+          <output aria-label="Shares in dollars" aria-live="polite"></output>
+          <button class="rescan">Replay scan ↻</button>
+        </div>
+      </div>
+      <div class="work-copy">
+        <p>Scan a receipt, check the items and choose who pays for what. SplitSpot accounts for every cent, even when the total won’t divide evenly.</p>
+        <small>React 19 · TypeScript · FastAPI · MongoDB · Mistral AI · Gemini</small>
+        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
+        <a class="live-demo" href="https://bill-splitter-dev.netlify.app/" target="_blank" rel="noopener">Live demo ↗</a>
+      </div>
+    </div>
+    <dialog aria-labelledby="splitspot-case">
+      <form method="dialog"><button aria-label="Close case study">×</button></form>
+      <h2 id="splitspot-case">SplitSpot</h2>
+      <h3>From photo to bill</h3><p>I built a React and TypeScript app with a FastAPI backend. Mistral or LlamaCloud reads the receipt, then Gemini turns the text into line items. The app checks the background job every two seconds.</p>
+      <h3>Where the extra cent goes</h3><p>People can split a bill equally, by quantity or by percentage. For a $23 bill shared equally by three people, two pay $7.67 and one pays $7.66. The shares add up to the original total.</p>
+      <h3>Tracking repayments</h3><p>I store a balance for each pair of users in MongoDB so the app can show who owes whom without replaying every expense. Users can settle part of a balance, the full amount or a single expense.</p>
+      <small>React 19 · TypeScript · FastAPI · MongoDB · Mistral AI · Gemini</small>
+      <button class="next-case">Next case study <span>→</span></button>
+      <a class="live-demo" href="https://bill-splitter-dev.netlify.app/" target="_blank" rel="noopener">Live demo ↗</a>
+    </dialog>
+  </article>
+  <div id="finance" class="work-anchor"></div>
+  <article class="work-panel" style="--accent: #65ffd2" aria-labelledby="finance-title">
+    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#splitspot" aria-label="SplitSpot"></a><a href="#finance" aria-label="AI Trade Finance Automation" aria-current="true"></a><a href="#streaming" aria-label="Real-Time Data Streaming"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a></nav><span>02 / 04</span></header>
+    <div class="work-body">
+      <h2 id="finance-title">AI Trade Finance Automation</h2>
+      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
+        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
+        <g transform="translate(300 250)">
+<g class="routes"><path d="M0 0L190 105"/><path d="M0 0L-190 105"/><path d="M0 0L190 -105"/><path d="M0 0L-190 -105"/></g><g transform="translate(190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g>
+<use href="#tile" y="35"/><g class="lift"><use href="#tile"/><use href="#tile" y="-26"/>
+<path class="bright" d="M-44 -25L0 -50L44 -25L0 0Z M0 -50V0M-44 -25H44"/></g></g>
+      </svg>
+      <div class="work-copy">
+        <p>At ThoughtMinds, I built a network of AI agents to help compliance teams check customer identities and investigate potential fraud.</p>
+        <small>AutoGen · MCP · LangGraph · FastAPI · PostgreSQL</small>
+        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
+      </div>
+    </div>
+    <dialog aria-labelledby="finance-case">
+      <form method="dialog"><button aria-label="Close case study">×</button></form>
+      <h2 id="finance-case">AI Trade Finance Automation</h2>
+      <h3>Challenge</h3><p>Trade finance teams need to check documents, investigate risk and explain how a query produced its results.</p>
+      <h3>Implementation</h3><p>I used AutoGen and MCP to connect specialist agents to a central coordinator. LangGraph organizes the steps each agent takes to retrieve information and call tools.</p>
+      <h3>Outcome</h3><p>The platform supports customer verification, fraud reviews and customer service. SQL audit trails let reviewers trace queries, while execution monitoring flags risk.</p>
+      <small>AutoGen · MCP · LangGraph · FastAPI · PostgreSQL</small>
+      <button class="next-case">Next case study <span>→</span></button>
+    </dialog>
+  </article>
+  <div id="streaming" class="work-anchor"></div>
+  <article class="work-panel" style="--accent: #8bcfff" aria-labelledby="streaming-title">
+    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#splitspot" aria-label="SplitSpot"></a><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#streaming" aria-label="Real-Time Data Streaming" aria-current="true"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a></nav><span>03 / 04</span></header>
+    <div class="work-body">
+      <h2 id="streaming-title">Real-Time Data Streaming</h2>
+      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
+        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
+        <g class="glass">
+          <rect x="96" y="97" width="408" height="126" rx="16"/>
+          <rect x="96" y="287" width="408" height="96" rx="16"/>
+        </g>
+        <path class="bright" d="M127 164h52l14 -24 22 51 24 -65 18 38h46l14 -24 22 51 24 -65 18 38h88"/>
+        <path class="routes" d="M210 223v64M256 287v-64M390 223v64"/>
+        <g fill="currentColor" stroke="none" font-size="20" text-anchor="middle">
+          <text x="232" y="342">WebSockets</text><text x="390" y="342">SSE</text>
+        </g>
+      </svg>
+      <div class="work-copy">
+        <p>At GenPro Research, I built live updates for interactive applications and one-way streams for clients that only needed to listen.</p>
+        <small>Tornado · WebSockets · Socket.IO · FastAPI · SSE</small>
+        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
+
+      </div>
+    </div>
+    <dialog aria-labelledby="streaming-case">
+      <form method="dialog"><button aria-label="Close case study">×</button></form>
+      <h2 id="streaming-case">Real-Time Data Streaming</h2>
+      <h3>Choosing a connection</h3><p>Some screens need to send actions and receive updates over the same connection. Others only display events from the server. I used two approaches at GenPro Research.</p>
+      <h3>Two-way communication</h3><p>I implemented bidirectional updates with Tornado WebSockets and Socket.IO so clients and servers could exchange messages over an open connection.</p>
+      <h3>One-way updates</h3><p>For server-to-browser streaming, I used FastAPI with Server-Sent Events. The browser receives new data as it arrives without repeatedly requesting updates.</p>
+      <small>Tornado · WebSockets · Socket.IO · FastAPI · SSE</small>
+      <button class="next-case">Next case study <span>→</span></button>
+
+    </dialog>
+  </article>
+  <div id="dsur" class="work-anchor"></div>
+  <article class="work-panel" style="--accent: #bab1ff" aria-labelledby="dsur-title">
+    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#splitspot" aria-label="SplitSpot"></a><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#streaming" aria-label="Real-Time Data Streaming"></a><a href="#dsur" aria-label="DSUR Automation Prototype" aria-current="true"></a></nav><span>04 / 04</span></header>
+    <div class="work-body">
+      <h2 id="dsur-title">DSUR Automation Prototype</h2>
+      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
+        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
+        <g transform="translate(300 240) rotate(-14) skewX(8)">
+<rect class="glass" x="-125" y="-120" width="250" height="305" rx="16"/>
+<rect class="glass" x="-110" y="-140" width="250" height="305" rx="16"/>
+<g class="lift"><rect class="glass" x="-95" y="-160" width="250" height="305" rx="16"/>
+<path class="bright" d="M-60 -113H44M-60 -91H6"/>
+<path opacity=".5" stroke-width="6" d="M-60 -47H115M-60 -24H115M-60 -1H71M-60 62H14M-60 85H14"/>
+<circle cx="83" cy="77" r="35"/><path class="bright" d="M67 77l12 11 21 -24"/>
+<path class="scan bright" d="M-135 -85H195"/></g></g>
+      </svg>
+      <div class="work-copy">
+        <p>My prototype automates recurring sections of drug safety reports, saving the regulatory affairs team about 30 hours each month.</p>
+        <small>Python · python-docx · Slate.js · FastAPI</small>
+        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
+      </div>
+    </div>
+    <dialog aria-labelledby="dsur-case">
+      <form method="dialog"><button aria-label="Close case study">×</button></form>
+      <h2 id="dsur-case">DSUR Automation Prototype</h2>
+      <h3>Challenge</h3><p>Preparing a Development Safety Update Report meant repeatedly copying structured data into the same regulatory document sections.</p>
+      <h3>Implementation</h3><p>I turned recurring sections into templates and populated them with data from upstream systems. The prototype uses python-docx for Word documents and Slate.js for editing.</p>
+      <h3>Outcome</h3><p>Automating those repetitive sections saves the regulatory affairs team roughly 30 hours of document preparation per month.</p>
+      <small>Python · python-docx · Slate.js · FastAPI</small>
+      <button class="next-case">Next case study <span>→</span></button>
+    </dialog>
+  </article>
 </section>
 
 <section class="career" id="skills" aria-labelledby="skills-title">
@@ -99,42 +251,42 @@
     <details name="toolkit" open>
       <summary>Languages</summary>
       <div>
-        <ul><li>Python</li><li>Go</li><li>JavaScript</li><li>SQL</li><li>Bash</li></ul>
+        <ul><li>Python</li><li>Go</li><li>JavaScript</li><li>SQL</li><li>TypeScript</li></ul>
         <p>I used Python to turn structured data into regulatory reports.</p>
       </div>
     </details>
     <details name="toolkit">
-      <summary>Frameworks &amp; APIs</summary>
+      <summary>Frameworks &amp; interfaces</summary>
       <div>
-        <ul><li>Django</li><li>FastAPI</li><li>Flask</li><li>Tornado</li><li>GraphQL</li><li>DRF</li><li>Streamlit</li></ul>
-        <p>Django powers the E-Cart storefront and its referral program.</p>
+        <ul><li>Django</li><li>FastAPI</li><li>Flask</li><li>Tornado</li><li>GraphQL</li><li>Django REST Framework</li><li>React 19</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Streamlit</li></ul>
+        <p>I paired a React interface with an asynchronous FastAPI backend for SplitSpot.</p>
       </div>
     </details>
     <details name="toolkit">
       <summary>Data &amp; storage</summary>
       <div>
-        <ul><li>PostgreSQL</li><li>PostGIS</li><li>Redis</li><li>MongoDB</li><li>MySQL</li><li>SQLAlchemy</li><li>Alembic</li></ul>
+        <ul><li>PostgreSQL</li><li>PostGIS</li><li>GeoAlchemy</li><li>SQLite</li><li>Vector databases</li><li>Redis</li><li>MongoDB</li><li>MySQL</li><li>SQLAlchemy</li><li>Alembic</li></ul>
         <p>I used Redis locks to prevent duplicate API calls across services.</p>
       </div>
     </details>
     <details name="toolkit">
       <summary>Infrastructure</summary>
       <div>
-        <ul><li>Docker</li><li>AWS</li><li>GCP</li><li>Azure</li><li>Nginx</li><li>Traefik</li><li>Apache</li></ul>
-        <p>At Genpro Research, Docker and Compose cut deployment time by 50%.</p>
+        <ul><li>Docker</li><li>Docker Compose</li><li>AWS EC2</li><li>Azure Data Factory</li><li>Azure Log Analytics</li><li>Azure</li><li>Nginx</li><li>Traefik</li><li>Apache</li></ul>
+        <p>At GenPro Research, Docker and Compose cut deployment time by 50%.</p>
       </div>
     </details>
     <details name="toolkit">
       <summary>Async &amp; real-time</summary>
       <div>
-        <ul><li>Celery</li><li>RabbitMQ</li><li>WebSocket</li><li>Socket.io</li><li>SSE</li><li>Celery Canvas</li></ul>
+        <ul><li>Celery</li><li>RabbitMQ</li><li>WebSocket</li><li>Socket.IO</li><li>SSE</li><li>Celery Canvas</li></ul>
         <p>At ActionFi, Celery and RabbitMQ ran 15 workflows concurrently.</p>
       </div>
     </details>
     <details name="toolkit">
       <summary>AI &amp; machine learning</summary>
       <div>
-        <ul><li>LangChain</li><li>LangGraph</li><li>Autogen</li><li>MCP</li><li>OpenAI</li><li>RAG</li><li>Pandas</li><li>NumPy</li></ul>
+        <ul><li>LangChain</li><li>LangGraph</li><li>AutoGen</li><li>MCP</li><li>OpenAI</li><li>Mistral AI</li><li>Google Gemini</li><li>Amazon Bedrock</li><li>Azure AI</li><li>RAG</li><li>Pandas</li><li>NumPy</li></ul>
         <p>I use LangGraph to coordinate agents that retrieve information and call tools.</p>
       </div>
     </details>
@@ -150,9 +302,9 @@
     <div class="track" aria-hidden="true"></div>
     <article data-year="2025">
       <div class="period">Jan 2025 – Present</div>
-      <h3>Thoughtminds</h3>
+      <h3>ThoughtMinds</h3>
       <div class="position">Senior Software Engineer</div>
-      <p>I build AI agents that help trade finance teams verify customers, flag fraud and review compliance queries.</p>
+      <p>I designed a hub-and-spoke system that coordinates specialist AI agents for customer verification, fraud reviews and customer support.</p>
       <details>
         <summary>Technical details</summary>
         <ul>
@@ -167,20 +319,20 @@
       <div class="period">Sep 2024 – Dec 2024</div>
       <h3>Novigo Solutions</h3>
       <div class="position">Senior Software Engineer</div>
-      <p>I built a tool that generates Pydantic models from deeply nested JSON, simplifying validation and serialization.</p>
+      <p>I built a tool that generates Pydantic models from deeply nested JSON, reducing manual schema work in existing FastAPI services.</p>
     </article>
     <article id="genpro" data-year="2022">
       <div class="period">Jun 2022 – Aug 2024</div>
-      <h3>Genpro Research</h3>
+      <h3>GenPro Research</h3>
       <div class="position">Software Engineer L1 → L2</div>
       <p>I built real-time streaming services and cut deployment time in half by containerizing services with Docker and Compose.</p>
       <details>
         <summary>Technical details</summary>
         <ul>
-          <li>Real-time systems with Tornado WebSockets, Socket.io, and SSE for live streaming</li>
+          <li>Real-time systems with Tornado WebSockets, Socket.IO, and SSE for live streaming</li>
           <li>Distributed locking with Redis to prevent redundant external API calls in microservices</li>
           <li>Celery + Celery Canvas for complex orchestrated workflows</li>
-          <li>Traefik reverse proxy, Nginx for static delivery, Postgres cron + Pytest framework</li>
+          <li>Configured Traefik and Nginx, automated PostgreSQL jobs and built a pytest framework that increased code coverage by 20%</li>
           <li>Microsoft SSO integration; OpenCV-based medical graph classification</li>
           <li>LLM-backed agent for table summarization on complex datasets</li>
         </ul>
@@ -199,148 +351,13 @@
         </ul>
       </details>
     </article>
-    <article data-year="2018">
-      <div class="period">2018 – 2020</div>
-      <h3>GPC Mananthavady</h3>
+    <article data-year="2017">
+      <div class="period">2017 – 2020</div>
+      <h3>Government Polytechnic College Mananthavady</h3>
       <div class="position">Diploma in Computer Engineering</div>
       <p>Studied data structures, operating systems, networks and databases.</p>
     </article>
   </div>
-</section>
-
-<!-- ====== PROJECTS ====== -->
-<section id="projects" aria-label="Selected work">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
-        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
-      </pattern>
-      <g id="tile">
-        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
-        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
-      </g>
-    </defs>
-  </svg>
-  <div id="finance" class="work-anchor"></div>
-  <article class="work-panel" style="--accent: #65ffd2" aria-labelledby="finance-title">
-    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#finance" aria-label="AI Trade Finance Automation" aria-current="true"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a><a href="#ecart" aria-label="E-Cart"></a><a href="#center" aria-label="Project Center Management"></a></nav><span>01 / 04</span></header>
-    <div class="work-body">
-      <h2 id="finance-title">AI Trade Finance Automation</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 250)">
-<g class="routes"><path d="M0 0L190 105"/><path d="M0 0L-190 105"/><path d="M0 0L190 -105"/><path d="M0 0L-190 -105"/></g><g transform="translate(190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g>
-<use href="#tile" y="35"/><g class="lift"><use href="#tile"/><use href="#tile" y="-26"/>
-<path class="bright" d="M-44 -25L0 -50L44 -25L0 0Z M0 -50V0M-44 -25H44"/></g></g>
-      </svg>
-      <div class="work-copy">
-        <p>A network of AI agents helps compliance teams check customer identities and investigate potential fraud.</p>
-        <small>AutoGen · MCP · LangGraph · FastAPI · PostgreSQL</small>
-        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
-      </div>
-    </div>
-    <dialog aria-labelledby="finance-case">
-      <form method="dialog"><button aria-label="Close case study">×</button></form>
-      <h2 id="finance-case">AI Trade Finance Automation</h2>
-      <h3>Challenge</h3><p>Trade finance teams need to check documents, investigate risk and explain how a query produced its results.</p>
-      <h3>Implementation</h3><p>I used AutoGen and MCP to connect specialist agents to a central coordinator. LangGraph organizes the steps each agent takes to retrieve information and call tools.</p>
-      <h3>Outcome</h3><p>The platform supports customer verification, fraud reviews and customer service. SQL audit trails let reviewers trace queries, while execution monitoring flags risk.</p>
-      <small>AutoGen · MCP · LangGraph · FastAPI · PostgreSQL</small>
-      <button class="next-case">Next case study <span>→</span></button>
-    </dialog>
-  </article>
-  <div id="dsur" class="work-anchor"></div>
-  <article class="work-panel" style="--accent: #bab1ff" aria-labelledby="dsur-title">
-    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#dsur" aria-label="DSUR Automation Prototype" aria-current="true"></a><a href="#ecart" aria-label="E-Cart"></a><a href="#center" aria-label="Project Center Management"></a></nav><span>02 / 04</span></header>
-    <div class="work-body">
-      <h2 id="dsur-title">DSUR Automation Prototype</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 240) rotate(-14) skewX(8)">
-<rect class="glass" x="-125" y="-120" width="250" height="305" rx="16"/>
-<rect class="glass" x="-110" y="-140" width="250" height="305" rx="16"/>
-<g class="lift"><rect class="glass" x="-95" y="-160" width="250" height="305" rx="16"/>
-<path class="bright" d="M-60 -113H44M-60 -91H6"/>
-<path opacity=".5" stroke-width="6" d="M-60 -47H115M-60 -24H115M-60 -1H71M-60 62H14M-60 85H14"/>
-<circle cx="83" cy="77" r="35"/><path class="bright" d="M67 77l12 11 21 -24"/>
-<path class="scan bright" d="M-135 -85H195"/></g></g>
-      </svg>
-      <div class="work-copy">
-        <p>A reporting prototype saves the regulatory affairs team about 30 hours each month.</p>
-        <small>Python · python-docx · Slate.js · FastAPI</small>
-        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
-      </div>
-    </div>
-    <dialog aria-labelledby="dsur-case">
-      <form method="dialog"><button aria-label="Close case study">×</button></form>
-      <h2 id="dsur-case">DSUR Automation Prototype</h2>
-      <h3>Challenge</h3><p>Preparing a Development Safety Update Report meant repeatedly copying structured data into the same regulatory document sections.</p>
-      <h3>Implementation</h3><p>I turned recurring sections into templates and populated them with data from upstream systems. The prototype uses python-docx for Word documents and Slate.js for editing.</p>
-      <h3>Outcome</h3><p>Automating those repetitive sections saves the regulatory affairs team roughly 30 hours of document preparation per month.</p>
-      <small>Python · python-docx · Slate.js · FastAPI</small>
-      <button class="next-case">Next case study <span>→</span></button>
-    </dialog>
-  </article>
-  <div id="ecart" class="work-anchor"></div>
-  <article class="work-panel" style="--accent: #ffb781" aria-labelledby="ecart-title">
-    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a><a href="#ecart" aria-label="E-Cart" aria-current="true"></a><a href="#center" aria-label="Project Center Management"></a></nav><span>03 / 04</span></header>
-    <div class="work-body">
-      <h2 id="ecart-title">E-Cart</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 330) scale(1.5)"><use href="#tile"/></g>
-<g class="lift"><path class="glass" d="M170 163L361 115L423 149L437 333L241 395L158 348Z"/>
-<path d="M170 163L245 200L423 149M245 200L241 395M245 200L361 115"/>
-<path class="bright" d="M223 171V121C223 40 317 22 317 113V141 M287 211V149C287 66 381 54 381 134V184"/>
-<path class="bright" d="M302 281L328 304L384 233"/></g>
-      </svg>
-      <div class="work-copy">
-        <p>An online store with referral rewards, Google sign-in and an extra layer of account security.</p>
-        <small>Django · MySQL · AWS EC2 · Twilio · SSO</small>
-        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
-      </div>
-    </div>
-    <dialog aria-labelledby="ecart-case">
-      <form method="dialog"><button aria-label="Close case study">×</button></form>
-      <h2 id="ecart-case">E-Cart</h2>
-      <h3>Challenge</h3><p>The store needed a way for existing shoppers to bring in new customers and a simpler way for returning shoppers to sign in.</p>
-      <h3>Implementation</h3><p>I built a referral program and integrated Google single sign-on. Twilio supplies one-time passwords for second-factor verification. The Django application runs on AWS EC2 with MySQL.</p>
-      <h3>Outcome</h3><p>The referral program increased customer acquisition by 15%. More than 70% of users signed in with Google.</p>
-      <small>Django · MySQL · AWS EC2 · Twilio · SSO</small>
-      <button class="next-case">Next case study <span>→</span></button>
-    </dialog>
-  </article>
-  <div id="center" class="work-anchor"></div>
-  <article class="work-panel" style="--accent: #8bcfff" aria-labelledby="center-title">
-    <header><span>Selected work</span><nav aria-label="Choose project"><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a><a href="#ecart" aria-label="E-Cart"></a><a href="#center" aria-label="Project Center Management" aria-current="true"></a></nav><span>04 / 04</span></header>
-    <div class="work-body">
-      <h2 id="center-title">Project Center Management</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 245) skewY(-12)">
-<rect class="glass" x="-199" y="-122" width="398" height="268" rx="17"/>
-<path d="M-199 -69H199M-104 -69V146M-173 -96H-126M-173 -32H-130M-173 4H-130M-173 40H-130"/>
-<g stroke-width="15" opacity=".36"><path d="M-62 -22H154M-62 26H154M-62 74H154"/></g>
-<path class="bars bright" stroke-width="15" d="M-62 -22H122M-62 26H39M-62 74H78"/>
-<g class="lift"><rect class="glass" x="80" y="47" width="145" height="132" rx="14"/>
-<path d="M80 85H225M116 33V61M188 33V61"/><path class="bright" d="M126 124L147 144L184 104"/></g></g>
-      </svg>
-      <div class="work-copy">
-        <p>One workspace for project progress, attendance and leave cut administrative work by 30%.</p>
-        <small>Django · jQuery · Ajax · SQLite</small>
-        <button type="button" aria-haspopup="dialog">View case study <span>↗</span></button>
-      </div>
-    </div>
-    <dialog aria-labelledby="center-case">
-      <form method="dialog"><button aria-label="Close case study">×</button></form>
-      <h2 id="center-case">Project Center Management</h2>
-      <h3>Challenge</h3><p>Department heads had to keep track of project assignments alongside attendance and leave. Reviewing those records separately added administrative work.</p>
-      <h3>Implementation</h3><p>I brought project management, attendance and leave tracking into one Django application. It stores records in SQLite and uses jQuery and Ajax to update the interface.</p>
-      <h3>Outcome</h3><p>Department heads could review project and staffing information together, reducing their administrative workload by 30%.</p>
-      <small>Django · jQuery · Ajax · SQLite</small>
-      <button class="next-case">Next case study <span>→</span></button>
-    </dialog>
-  </article>
 </section>
 
 <section id="architecture" aria-labelledby="arch-title">
@@ -349,7 +366,7 @@
     <div>
       <p class="approach">I start with a user’s request, map the data it needs and decide what should happen if a dependency fails.</p>
       <div class="routes-menu" role="group" aria-label="Explore a system">
-        <button aria-pressed="true">API requests</button>
+        <button aria-pressed="true">SplitSpot receipts</button>
         <button aria-pressed="false">Background jobs</button>
         <button aria-pressed="false">Real-time updates</button>
         <button aria-pressed="false">AI workflows</button>
@@ -357,9 +374,9 @@
     </div>
     <div class="route-view" aria-live="polite">
       <div class="route-nodes">
-        <span>Client</span><span>FastAPI</span><span>PostgreSQL</span>
+        <span>Receipt photo</span><span>Mistral / LlamaCloud OCR</span><span>Gemini · Line items</span>
       </div>
-      <p>A request reaches FastAPI, which checks the input before querying PostgreSQL. I test invalid requests and trace slow queries.</p>
+      <p>FastAPI starts a background job to read the receipt. Gemini turns the text into items and prices. The app checks every two seconds until the bill is ready for review.</p>
     </div>
   </div>
 </section>
