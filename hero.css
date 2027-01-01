@@ -7,6 +7,9 @@ html { scroll-behavior: smooth }
   font: 500 16px var(--sans);
 }
 #hero.enhanced { height: 265svh }
+@media (max-width:700px) {
+  #hero.enhanced { height: 198svh }
+}
 .stage {
   height: 100svh;
   min-height: 480px;
@@ -174,6 +177,11 @@ html { scroll-behavior: smooth }
     opacity: var(--veil, 0);
     pointer-events: none;
   }
+}
+
+@media (max-width:700px) and (prefers-reduced-motion:no-preference) and (min-height:481px) {
+  #hero.enhanced + #about { margin-top:-100svh; padding-top:max(76px,9svh) }
+  #about .bio-details { margin-top:24px }
 }
 
 /* Keep navigation and the scroll cue visible on short landscape screens. */

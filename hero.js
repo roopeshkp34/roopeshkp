@@ -26,6 +26,7 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   hero.classList.add('enhanced');
+  const stacked = matchMedia('(max-width: 700px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI } = Math;
   const tau = PI * 2;
@@ -149,14 +150,19 @@
     const p = !reduced.matches && travel ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
     const enter = ease(0,.34,p);
     const morph = ease(.29,.58,p);
-    const land = ease(.56,.89,p);
+    const mobile = stacked.matches;
+    const land = mobile ? ease(.3,.56,p) : ease(.56,.89,p);
     const fade = 1-ease(.28,.42,p);
-    const target = p > .48 && p < 1 ? orb.getBoundingClientRect() : null;
+    // In the stacked layout the sphere is already centered horizontally.
+    // Move the canvas to meet it and leave the entire About section in flow.
+    const tracking = mobile ? p > .3 && p < .72 : p > .48 && p < 1;
+    const target = tracking ? orb.getBoundingClientRect() : null;
     const originX = target ? target.left+target.width/2-shiftX : 0;
     const originY = target ? target.top+target.height/2-shiftY : 0;
     // Ease into the final resting place, then match the velocity of native scrolling.
     const cx = mix(mix(centerX,w*.5,enter),originX,land);
-    const cy = mix(mix(centerY,h*.5,enter),originY-travel*(1-p)*(1-ease(.82,1,p)),land);
+    const lift = mobile ? 0 : travel*(1-p)*(1-ease(.82,1,p));
+    const cy = mix(mix(centerY,h*.5,enter),originY-lift,land);
     if (p !== previousProgress) {
       previousProgress = p;
       const leave = ease(0,.175,p);
@@ -168,9 +174,9 @@
       controls.inert = baseline.inert = p >= .15;
       const appear = travel && !reduced.matches ? ease(.51,.695,p) : 1;
       ecosystem.style.opacity = appear;
-      heading.style.opacity = travel && !reduced.matches ? ease(.8,.98,p) : 1;
+      heading.style.opacity = mobile || !travel || reduced.matches ? appear : ease(.8,.98,p);
       ecosystem.inert = appear < .95;
-      if (target) placeOrb(cx-originX,cy-originY);
+      if (!mobile && target) placeOrb(cx-originX,cy-originY);
       else placeOrb(0,0);
       canvas.style.opacity = 1-ease(.55,.72,p);
     }
