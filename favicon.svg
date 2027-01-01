@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#06090b"/>
-  <path d="M9 48V16h11c14 0 14 17 0 17H9m11 0 10 15M37 16v32m0-13 16-19M44 27l10 17" fill="none" stroke="#f3f4f6" stroke-width="5.8" stroke-linejoin="round"/>
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      circle { animation: pulse 2s ease-in-out 2 }
-      @keyframes pulse { 50% { opacity: .4 } }
-    }
-  </style>
-  <circle cx="56" cy="50" r="4.6" fill="#65ffd2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 204">
+  <rect width="204" height="204" rx="40" fill="#06090b"/>
+  <g transform="translate(4 50)">
+  <path fill="#f3f4f6" d="M3 34C21 11 67 -3 87 8C109 21 82 48 48 57C67 68 84 96 132 94C96 108 67 93 42 73L31 65L19 90Q14 96 8 87L42 23Q23 30 8 42Q1 45 3 34ZM57 19L39 51C63 44 92 25 80 18Q73 15 57 19Z"/>
+  <path fill="#f3f4f6" d="M82 77L119 8Q125 0 132 8L111 46L181 3Q190 0 191 10L125 51Q145 74 193 81Q163 92 114 58L102 65L93 82Q87 87 82 77Z"/>
+  </g>
 </svg>

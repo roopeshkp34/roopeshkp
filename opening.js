@@ -8,19 +8,14 @@
   const smooth = x => x*x*(3-2*x);
   let cancel;
 
-  // Sample the same bold Arial letterforms and tracking as the header.
+  // Sample the header artwork so the particles and final mark match.
+  const artwork = mark.querySelector('img');
   function makeMark() {
     const mask = document.createElement('canvas');
     mask.width = 196;
     mask.height = 104;
     const ink = mask.getContext('2d', {willReadFrequently:true});
-    ink.font = 'bold 128px Arial, sans-serif';
-    ink.fillStyle = '#f3f4f6';
-    const advance = ink.measureText('R').width - 128*.09;
-    ink.fillText('R', 0, 96);
-    ink.fillText('K', advance, 96);
-    ink.fillStyle = '#65ffd2';
-    ink.fillText('.', advance*2, 96);
+    ink.drawImage(artwork,0,0,196,104);
     const pixels = ink.getImageData(0,0,mask.width,mask.height).data;
     const dots = [];
     for (let y=0; y<mask.height; y+=2) {
@@ -30,10 +25,10 @@
         const angle = Math.random()*Math.PI*2;
         const radius = .12 + Math.random()*.6;
         dots.push({
-          x:x-96, y:y-50,
+          x:x-98, y:y-52,
           dx:Math.cos(angle)*radius, dy:Math.sin(angle)*radius,
           delay: Math.random()*.14 + x*.0005,
-          mint:pixels[i]<160 || Math.random()<.12
+          mint:Math.random()<.12
         });
       }
     }
@@ -41,7 +36,7 @@
   }
 
   function play() {
-    if (motion.matches || document.hidden || scrollY > 1 || cancel) {
+    if (!artwork.naturalWidth || motion.matches || document.hidden || scrollY > 1 || cancel) {
       if (!cancel) root.classList.remove(opening);
       return;
     }
@@ -56,8 +51,8 @@
     canvas.setAttribute('aria-hidden','true');
     ctx.scale(ratio,ratio);
     const {mask,dots} = makeMark();
-    const rect = mark.getBoundingClientRect();
-    const endScale = parseFloat(getComputedStyle(mark).fontSize)/128;
+    const rect = artwork.getBoundingClientRect();
+    const endScale = rect.width/196;
     const startScale = Math.min(w*.46/196,h*.26/104,1.4);
     const centerX = w/2, centerY = h/2;
     const destX = rect.left + rect.width/2;
@@ -137,6 +132,6 @@
     if (root.classList.contains(opening)) play();
   }
   // WebKit can run deferred scripts before the hero stylesheet applies.
-  if (getComputedStyle(stage).position === 'sticky') autoPlay();
+  if (artwork.naturalWidth && getComputedStyle(stage).position === 'sticky') autoPlay();
   else window.addEventListener('load', autoPlay, {once:true});
 })();
