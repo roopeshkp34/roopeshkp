@@ -177,14 +177,14 @@
   const spans = words.map((word, i) => {
     const span = document.createElement('span');
     span.textContent = word;
-    if (i < words.length - 2) span.style.color = 'inherit';
+    if (i < words.length - 1) span.style.color = 'inherit';
     return span;
   });
   statement.replaceChildren(...spans.flatMap(span => [span, ' ']));
   const clamp = x => Math.max(0, Math.min(x, 1));
   const portrait = about.querySelector('.portrait-window');
   const photo = portrait.querySelector('img');
-  const passages = [...about.querySelectorAll('.bio-story > *, .bio-quote')];
+  const passages = [...about.querySelectorAll('.bio-story p, .bio-quote')];
   const ease = value => 1 - (1 - clamp(value)) ** 3;
   let pending = false, visible = false, previous = -1;
   function update() {
@@ -198,7 +198,7 @@
     if (progress !== previous) {
       previous = progress;
       about.style.setProperty('--veil', .85 * progress);
-      const read = clamp((progress - .09) / .85);
+      const read = clamp((progress - .15) / .65);
       spans.forEach((span, i) => {
         const light = clamp((read * (words.length + 3) - i) / 4);
         span.style.opacity = .52 + .48 * light;
