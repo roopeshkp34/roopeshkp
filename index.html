@@ -58,13 +58,27 @@
       <h3 class="statement">Hey, I’m Roopesh.</h3>
       <p>I’m a Senior Software Engineer in Kochi, India. For six years, I’ve built Python backends for everything from live data feeds to trade finance.</p>
       <p>At <strong>ThoughtMinds</strong>, I design AI agents that help teams verify customers and investigate potential fraud.</p>
-      <p>Outside work, I built <a href="#splitspot">SplitSpot</a> to answer a familiar question after dinner with friends. How much does each person owe?</p>
+      <p>Outside work, I built <a href="#splitspot">SplitSpot</a> to split restaurant bills with friends. One detail I care about is where the extra cent goes when the bill doesn’t divide evenly.</p>
     </div>
-    <figure class="portrait">
-      <div class="portrait-window">
-        <img src="uploads/portrait-placeholder.svg" alt="Illustration of fishing nets at sunset on the Kochi waterfront" width="480" height="560">
+    <figure class="code-sample">
+      <figcaption><span>SplitSpot</span> Python example</figcaption>
+      <pre><code><b>def</b> <em>split</em>(cents, people):
+    share, extra = <em>divmod</em>(
+        cents, people
+    )
+    <b>return</b> [
+        share + (i &lt; extra)
+        <b>for</b> i <b>in</b> <em>range</em>(people)
+    ]</code></pre>
+      <div class="checks">
+        <button type="button"><span aria-hidden="true">▷</span> Run tests</button>
+        <output aria-live="polite">3 test cases</output>
       </div>
-      <figcaption>Kochi, Kerala <span>India</span></figcaption>
+      <ul aria-label="Example splits">
+        <li data-cents="1000" data-people="2"><span>$10 ÷ 2</span><samp>$5.00 each</samp></li>
+        <li data-cents="1000" data-people="3"><span>$10 ÷ 3</span><samp>$3.34, $3.33, $3.33</samp></li>
+        <li data-cents="1" data-people="2"><span>$0.01 ÷ 2</span><samp>$0.01, $0.00</samp></li>
+      </ul>
     </figure>
   </div>
   <p class="bio-quote">“I want the next engineer on call to understand my code at 3 AM.”</p>

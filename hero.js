@@ -182,16 +182,13 @@
   });
   statement.replaceChildren(...spans.flatMap(span => [span, ' ']));
   const clamp = x => Math.max(0, Math.min(x, 1));
-  const portrait = about.querySelector('.portrait-window');
-  const photo = portrait.querySelector('img');
-  const passages = [...about.querySelectorAll('.bio-story p, .bio-quote')];
+  const passages = [...about.querySelectorAll('.bio-story p, .code-sample, .bio-quote')];
   const ease = value => 1 - (1 - clamp(value)) ** 3;
   let pending = false, visible = false, previous = -1;
   function update() {
     pending = false;
     const height = window.innerHeight;
     const {top} = about.getBoundingClientRect();
-    const frame = portrait.getBoundingClientRect();
     // Use layout offsets so animated translations never affect the next frame.
     const positions = passages.map(el => top + el.offsetTop);
     const progress = motion.matches ? clamp(1 - top / height) : 1;
@@ -203,15 +200,6 @@
         const light = clamp((read * (words.length + 3) - i) / 4);
         span.style.opacity = .52 + .48 * light;
       });
-    }
-    if (motion.matches) {
-      const reveal = ease((height - frame.top) / (height * .75));
-      const drift = clamp((height - frame.top) / (height + frame.height));
-      portrait.style.clipPath = reveal === 1 ? '' : `inset(0 0 ${(1-reveal)*100}% 0)`;
-      photo.style.transform = `translateY(${(drift - .5)*9}%)`;
-      photo.style.filter = reveal === 1 ? '' : `grayscale(${1-reveal})`;
-    } else {
-      portrait.style.clipPath = photo.style.transform = photo.style.filter = '';
     }
     passages.forEach((el, i) => {
       const amount = motion.matches ? ease((1.04 * height - positions[i]) / (.30 * height)) : 1;
@@ -234,4 +222,34 @@
   addEventListener('resize', schedule);
   motion.addEventListener('change', update);
   update();
+})();
+
+// Browser equivalent of the Python example. Work in whole cents.
+(() => {
+  const sample = document.querySelector('.code-sample');
+  const run = sample.querySelector('button');
+  const status = sample.querySelector('output');
+  const cases = [...sample.querySelectorAll('li')];
+  run.onclick = async () => {
+    run.disabled = true;
+    status.textContent = 'Checking…';
+    const animate = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    let passed = 0;
+    cases.forEach(row => row.classList.remove('pass', 'fail'));
+    for (const row of cases) {
+      if (animate) await new Promise(resolve => setTimeout(resolve, 260));
+      const cents = Number(row.dataset.cents);
+      const count = Number(row.dataset.people);
+      const base = Math.floor(cents / count);
+      const shares = Array.from({length: count}, (_, i) => base + Number(i < cents % count));
+      const amounts = shares.map(n => '$' + (n / 100).toFixed(2));
+      const result = cents % count ? amounts.join(', ') : amounts[0] + ' each';
+      const ok = result === row.querySelector('samp').textContent &&
+        shares.reduce((sum, value) => sum + value, 0) === cents;
+      row.classList.add(ok ? 'pass' : 'fail');
+      if (ok) passed++;
+    }
+    status.textContent = passed + ' / ' + cases.length + ' passed';
+    run.disabled = false;
+  };
 })();
