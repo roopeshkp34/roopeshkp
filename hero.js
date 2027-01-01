@@ -2,6 +2,7 @@
   const hero = document.querySelector('#hero');
   const stage = hero.querySelector('.stage');
   const intro = hero.querySelector('.intro');
+  const mast = hero.querySelector('.mast');
   const baseline = hero.querySelector('.baseline');
   const clock = hero.querySelector('time');
   const format = new Intl.DateTimeFormat('en-GB', {
@@ -13,6 +14,14 @@
 
   const orb = document.querySelector('.orb');
   const ecosystem = orb.closest('.ecosystem');
+  const heading = document.querySelector('.bio-heading');
+  let shiftX = 0, shiftY = 0;
+  function placeOrb(x,y) {
+    shiftX = x;
+    shiftY = y;
+    heading.style.transform = y ? 'translateY('+y+'px)' : '';
+    ecosystem.style.transform = x || y ? 'translate3d('+x+'px,'+y+'px,0)' : '';
+  }
   const canvas = document.querySelector('#network');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -126,30 +135,49 @@
     ctx.fillText(offline ? 'B offline' : nodes[i][0],x,y+scale*36+11);
   }
 
+  // Sample the journey from absolute scroll position so reverse scrolling
+  // retraces the camera path, including after a jump from the navigation.
+  function ease(start,end,value) {
+    const x = Math.min(1,Math.max(0,(value-start)/(end-start)));
+    return x*x*(3-2*x);
+  }
+  const mix = (a,b,t) => a+(b-a)*t;
   let previousProgress, lastPaint = 0;
   function draw(now) {
     frame = null;
     const moving = !reduced.matches && !paused;
     const p = !reduced.matches && travel ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
-    const morph = p*p*(3-2*p);
-    const fade = Math.max(0,1-p*3);
+    const enter = ease(0,.34,p);
+    const morph = ease(.29,.58,p);
+    const land = ease(.56,.89,p);
+    const fade = 1-ease(.28,.42,p);
+    const target = p > .48 && p < 1 ? orb.getBoundingClientRect() : null;
+    const originX = target ? target.left+target.width/2-shiftX : 0;
+    const originY = target ? target.top+target.height/2-shiftY : 0;
+    // Ease into the final resting place, then match the velocity of native scrolling.
+    const cx = mix(mix(centerX,w*.5,enter),originX,land);
+    const cy = mix(mix(centerY,h*.5,enter),originY-travel*(1-p)*(1-ease(.82,1,p)),land);
     if (p !== previousProgress) {
       previousProgress = p;
-      intro.style.transform = 'scale(' + (1+p*p*3) + ')';
-      intro.style.opacity = Math.max(0,1-p*1.9);
-      baseline.style.opacity = Math.max(0,1-p*4);
-      baseline.inert = p > .25;
-      controls.inert = p > .22;
-      controls.style.opacity = fade;
-      const appear = travel && !reduced.matches ? Math.min(1, Math.max(0,(p-.6)/.32)) : 1;
+      const leave = ease(0,.175,p);
+      intro.style.transform = 'translateY('+(-leave*h*.07)+'px) scale('+(1+leave*.25)+')';
+      intro.style.opacity = 1-leave;
+      mast.style.opacity = 1-ease(.04,.24,p);
+      mast.inert = p >= .24;
+      controls.style.opacity = baseline.style.opacity = 1-ease(0,.15,p);
+      controls.inert = baseline.inert = p >= .15;
+      const appear = travel && !reduced.matches ? ease(.51,.695,p) : 1;
       ecosystem.style.opacity = appear;
-      ecosystem.inert = appear < .1;
-      canvas.style.opacity = Math.min(1, (1-p)*4);
+      heading.style.opacity = travel && !reduced.matches ? ease(.8,.98,p) : 1;
+      ecosystem.inert = appear < .95;
+      if (target) placeOrb(cx-originX,cy-originY);
+      else placeOrb(0,0);
+      canvas.style.opacity = 1-ease(.55,.72,p);
     }
-    if (p === 1) return;
+    if (p >= .72) return;
     const dt = moving && lastPaint ? Math.min(now-lastPaint,60)/620 : 0;
     lastPaint = now;
-    if (moving) request();
+    if (moving && p < .72) request();
     elapsed += dt;
     if (elapsed >= 1.55) {
       elapsed -= 1.55;
@@ -159,20 +187,20 @@
     while (packets.length && packets[0].age>=3) packets.shift();
     yaw += (pointerX-yaw)*.08;
     pitch += (pointerY-pitch)*.08;
-    const target = orb.getBoundingClientRect();
-    const cx = centerX*(1-morph)+(target.left+target.width/2)*morph;
-    const cy = centerY*(1-morph)+(target.top+target.height/2)*morph;
-    const radius = target.width*.43;
+    const radius = mix(Math.min(w*.4,h*.36),target ? target.width*.43 : 0,ease(.48,.66,p));
+    const scale = mix(1,Math.min(w*(narrow ? .91 : .96),h*1.34)/size,enter) + .52*sin(PI*morph);
     ctx.clearRect(0,0,w,h);
     ctx.save();
     ctx.translate(cx,cy);
-    const points = nodes.map(([,x,y],i)=>[size*x+yaw*(i+1),size*y+pitch*(i+1)]);
-
+    ctx.rotate(-.17*sin(PI*enter) + .34*sin(PI*morph));
+    const points = nodes.map(([,x,y],i)=>[
+      (size*x+yaw*(i+1))*scale,(size*y+pitch*(i+1))*scale
+    ]);
     // Interpolate the same points for both the wires and moving requests.
     function point(edge,u) {
       const [a,b] = edges[edge];
       const [x,y] = points[a], [endX,endY] = points[b];
-      const t = u*tau, angle = edge*PI/edges.length;
+      const t = u*tau, angle = edge*PI/edges.length + (1-land)*morph*PI;
       const sx = cos(t)*cos(angle), sy = sin(t)*.98-cos(t)*sin(angle)*.2;
       return [
         (x+(endX-x)*u)*(1-morph)+(sx*.984+sy*.179)*radius*morph,
@@ -185,12 +213,31 @@
       ctx.globalAlpha = (disabled ? .23 : lit ? .88 : .5)*(1-morph*.45);
       ctx.setLineDash(disabled ? [4,6] : []);
       ctx.strokeStyle = lit ? '#63e6c2' : '#70abc2';
-      ctx.lineWidth = 1.3;
+      ctx.lineWidth = 1.3 + enter*(1-morph);
       ctx.beginPath();
       for(let j=0;j<=80;j++) ctx.lineTo(...point(i,j/80));
       ctx.stroke();
     });
     ctx.setLineDash([]);
+    // Fine strands separate as the network opens, then close on the globe.
+    const bloom = morph < 1 ? sin(PI*morph) : 0;
+    if (bloom > .01) {
+      ctx.lineWidth = .9;
+      ctx.strokeStyle = '#82decf';
+      for (let i=0;i<edges.length;i++) {
+        for (let j=1;j<=7;j++) {
+          ctx.globalAlpha = bloom*(.32-j*.03);
+          ctx.beginPath();
+          for (let k=0;k<=64;k++) {
+            const u = k/64;
+            const [x,y] = point(i,u);
+            const r = bloom*radius*j*.055*sin(PI*u);
+            ctx.lineTo(x+r*sin(tau*u+i),y+r*cos(tau*u+i));
+          }
+          ctx.stroke();
+        }
+      }
+    }
 
     for (const packet of packets) {
       if (reduced.matches) break;
@@ -206,8 +253,26 @@
         ctx.fill();
       }
     }
+    // Keep a visible packet on each emerging orbit even when traffic is paused.
+    if (morph > 0) {
+      ctx.globalAlpha = morph;
+      ctx.fillStyle = '#9bffe2';
+      edges.forEach((_,i)=>{
+        const [x,y] = point(i,(i*.213+p*1.5)%1);
+        ctx.beginPath();
+        ctx.arc(x,y,3.5,0,tau);
+        ctx.fill();
+      });
+    }
     ctx.globalAlpha = fade;
-    if (fade) points.forEach(([x,y],i)=>service(i,x,y,i !== 2 && i !== 3 || i === selected));
+    if (fade) points.forEach(([x,y],i)=>{
+      ctx.save();
+      ctx.translate(x,y);
+      const depth = 1 + enter*.28 + morph*.65;
+      ctx.scale(depth,depth);
+      service(i,0,0,i !== 2 && i !== 3 || i === selected);
+      ctx.restore();
+    });
     ctx.restore();
   }
   stage.addEventListener('pointermove', e => {
@@ -229,6 +294,8 @@
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) {
+      placeOrb(0,0);
+      heading.style.opacity = '1';
       ecosystem.style.opacity = '1';
       ecosystem.inert = false;
       previousProgress = undefined;

@@ -1,4 +1,4 @@
-#projects { background: #06090b; color: #f3f4f6; font: 400 18px var(--sans) }
+#projects { overflow: clip; background: #06090b; color: #f3f4f6; font: 400 18px var(--sans) }
 .work-panel {
   position: sticky; top: var(--pin, 0);
   min-height: 100svh;
@@ -107,3 +107,9 @@
 }
 /* Leave room for the section dock above the project switcher. */
 .work-panel { padding-top: max(78px,5svh) }
+
+@media (prefers-reduced-motion:no-preference) and (min-height:601px) {
+  #projects.orbiting { background:#080b0f }
+  .orbiting .work-panel { background:transparent; border-color:transparent; pointer-events:none }
+  .orbiting .work-panel:not([data-moving]) :is(a,button,input,select) { pointer-events:auto }
+}

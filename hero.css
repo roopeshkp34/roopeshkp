@@ -6,7 +6,7 @@ html { scroll-behavior: smooth }
   color: #f3f4f6;
   font: 500 16px var(--sans);
 }
-#hero.enhanced { height: 182svh }
+#hero.enhanced { height: 265svh }
 .stage {
   height: 100svh;
   min-height: 480px;
