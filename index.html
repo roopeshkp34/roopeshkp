@@ -58,27 +58,31 @@
       <h3 class="statement">Hey, I’m Roopesh.</h3>
       <p>I’m a Senior Software Engineer in Kochi, India. For six years, I’ve built Python backends for everything from live data feeds to trade finance.</p>
       <p>At <strong>ThoughtMinds</strong>, I design AI agents that help teams verify customers and investigate potential fraud.</p>
-      <p>Outside work, I built <a href="#splitspot">SplitSpot</a> to split restaurant bills with friends. One detail I care about is where the extra cent goes when the bill doesn’t divide evenly.</p>
+      <p>Outside work, I built <a href="#splitspot">SplitSpot</a> to split restaurant bills with friends. It turns receipt photos into itemized bills and keeps track of who owes what.</p>
     </div>
-    <figure class="code-sample">
-      <figcaption><span>SplitSpot</span> Python example</figcaption>
-      <pre><code><b>def</b> <em>split</em>(cents, people):
-    share, extra = <em>divmod</em>(
-        cents, people
-    )
-    <b>return</b> [
-        share + (i &lt; extra)
-        <b>for</b> i <b>in</b> <em>range</em>(people)
-    ]</code></pre>
-      <div class="checks">
-        <button type="button"><span aria-hidden="true">▷</span> Run tests</button>
-        <output aria-live="polite">3 test cases</output>
+    <figure class="ecosystem" aria-label="My technology stack">
+      <div class="orb" role="group" aria-label="Explore technologies">
+        <canvas aria-hidden="true"></canvas>
+        <div class="monogram" aria-hidden="true">RK<span>.</span></div>
+        <button type="button" data-note="Package services for consistent deployments." aria-label="Docker"><img src="uploads/tech/docker.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Build the SplitSpot receipt editor." aria-label="React"><img src="uploads/tech/react.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Track changes across my projects." aria-label="Git"><img src="uploads/tech/git.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Build APIs, background jobs and AI workflows." aria-label="Python"><img src="uploads/tech/python.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Prevent duplicate API calls with distributed locks." aria-label="Redis"><img src="uploads/tech/redis.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Model receipt items and split options in SplitSpot." aria-label="TypeScript"><img src="uploads/tech/typescript.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Monitor API performance with Log Analytics." aria-label="Azure"><img src="uploads/tech/azure.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Run scheduled jobs and query location data." aria-label="PostgreSQL"><img src="uploads/tech/postgresql.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Process receipt photos in SplitSpot." aria-label="FastAPI"><img src="uploads/tech/fastapi.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Track balances between pairs of friends." aria-label="MongoDB"><img src="uploads/tech/mongodb.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Route background jobs to Celery workers." aria-label="RabbitMQ"><img src="uploads/tech/rabbitmq.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Animate this portfolio and handle gestures." aria-label="JavaScript"><img src="uploads/tech/javascript.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Another language in my backend toolkit." aria-label="Go"><img src="uploads/tech/go.svg" alt="" width="36" height="36"></button>
+        <button type="button" data-note="Serve static assets for web applications." aria-label="Nginx"><img src="uploads/tech/nginx.svg" alt="" width="36" height="36"></button>
       </div>
-      <ul aria-label="Example splits">
-        <li data-cents="1000" data-people="2"><span>$10 ÷ 2</span><samp>$5.00 each</samp></li>
-        <li data-cents="1000" data-people="3"><span>$10 ÷ 3</span><samp>$3.34, $3.33, $3.33</samp></li>
-        <li data-cents="1" data-people="2"><span>$0.01 ÷ 2</span><samp>$0.01, $0.00</samp></li>
-      </ul>
+      <figcaption>
+        <span aria-live="polite">Select a technology to explore my work.</span>
+        <button type="button" class="spin" aria-label="Pause rotation">Ⅱ</button>
+      </figcaption>
     </figure>
   </div>
   <p class="bio-quote">“I want the next engineer on call to understand my code at 3 AM.”</p>

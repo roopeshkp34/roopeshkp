@@ -11,6 +11,8 @@
   tick();
   setInterval(tick, 15000);
 
+  const orb = document.querySelector('.orb');
+  const ecosystem = orb.closest('.ecosystem');
   const canvas = document.querySelector('#network');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -25,6 +27,8 @@
     const radius = .57 + .12 * sin(j * 12.3);
     return Array.from({length: steps}, (_, i) => {
       const t = tau * i / steps;
+      // Offset each meridian so the strands fan out instead of folding together.
+      const latitude = t + j * 2.4;
       const a = tau * j / 48 + t * 3;
       const dx = cos(t) + 4*cos(2*t);
       const dy = -sin(t) + 4*sin(2*t);
@@ -35,7 +39,8 @@
       return [
         sin(t) + 2*sin(2*t) + (dy*u - dx*v*sin(slope))/len,
         cos(t) - 2*cos(2*t) - (dx*u + dy*v*sin(slope))/len,
-        sin(3*t) + v*cos(slope)
+        sin(3*t) + v*cos(slope),
+        cos(latitude)*cos(j*PI/48), sin(latitude), cos(latitude)*sin(j*PI/48)
       ];
     });
   });
@@ -52,7 +57,7 @@
     travel = Math.max(0, hero.offsetHeight - h);
     previousProgress = undefined;
     lastPaint = 0;
-    canvas.style.transformOrigin = narrow ? "50% 66.5%" : "";
+
     const ratio = Math.min(devicePixelRatio, narrow ? 1.5 : 2, Math.sqrt(2400000 / (w*h)));
     canvas.width = w*ratio;
     canvas.height = h*ratio;
@@ -63,40 +68,40 @@
   function draw(now) {
     frame = null;
     const still = reduced.matches;
-    if (!still) request();
+    if (!still && (!travel || scrollY < travel)) request();
 
     const p = !still && travel > 0 ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
-    const moving = p !== previousProgress;
+
+    const target = p < 1 ? orb.getBoundingClientRect() : null;
     const zoom = p*p;
-    if (moving) {
-      // Zoom the phone canvas on the compositor. Keep its drawing surface
-      // fixed so a swipe never magnifies the cost of drawing each strand.
-      canvas.style.transform = narrow && p > 0
-        ? `translate3d(0,${-16.5*p}%,0) rotate(${p}rad) scale(${1+zoom*4})`
-        : '';
+    const morph = zoom*(3-2*p);
+    if (p !== previousProgress) {
       previousProgress = p;
       intro.style.transform = 'scale(' + (1+zoom*3) + ')';
       intro.style.opacity = Math.max(0,1-p*1.9);
       baseline.style.opacity = Math.max(0,1-p*4);
       baseline.inert = p > .25;
+      const appear = travel && !still ? Math.min(1, Math.max(0,(p-.6)/.32)) : 1;
+      ecosystem.style.opacity = appear;
+      ecosystem.inert = appear < .1;
+      canvas.style.opacity = Math.min(1, (1-p)*4);
     }
-    // While swiping, reuse the last network frame. Resume its internal
-    // motion without jumping ahead by the duration of the swipe.
-    if (narrow && !still && lastPaint && (moving || p === 1)) {
-      lastPaint = now;
-      return;
-    }
+    if (p === 1) return;
     if (!still && lastPaint) phase += Math.min(now - lastPaint, 50) / 1000;
     const t = still ? 0 : phase;
     lastPaint = now;
-    const turn = narrow ? 0 : p;
+    const turn = p;
     yaw += (pointerX-yaw)*.06;
     pitch += (pointerY-pitch)*.06;
     const angle = .24 + .21*sin(t*.35) + yaw + turn*1.6;
     const tilt = .38 + .16*sin(t*.29) + pitch;
-    const scale = Math.min(w*(narrow ? .122 : .065), h*(narrow ? .062 : .106))*(narrow ? 1 : 1+zoom*4);
-    const cx = w*(narrow ? .5 : .74-.24*p);
-    const cy = h*(narrow ? .665 : .51);
+    // Each strand opens into a meridian. Aim at the actual About layout,
+    // including its stacked position on phones, so reversing scroll retraces it.
+    const spread = sin(PI*morph);
+    const scale = Math.min(w*(narrow ? .122 : .065), h*(narrow ? .062 : .106))*(1+.55*spread);
+    const cx = w*(narrow ? .5 : .74)*(1-morph) + (target.left+target.width/2)*morph;
+    const cy = h*(narrow ? .665 : .51)*(1-morph) + (target.top+target.height/2)*morph;
+    const radius = target.width*.43*(1+.44*spread);
     ctx.clearRect(0,0,w,h);
     ctx.save();
     ctx.translate(cx,cy);
@@ -105,7 +110,7 @@
       ctx.globalAlpha = r*.55;
       ctx.fillRect((x-.5)*scale*11,(y-.5)*scale*10,1.6*r,1.6*r);
     }
-    ctx.rotate(-.37 + .13*sin(t*.3) + turn);
+    ctx.rotate((-.37 + .13*sin(t*.3) + turn)*(1-morph) - .18*morph);
     ctx.globalCompositeOperation = 'lighter';
     const glow = ctx.createRadialGradient(0,0,0,0,0,scale*4);
     glow.addColorStop(0,'#10665b');
@@ -122,21 +127,22 @@
       ctx.lineWidth = j%8 ? .65 : 1.1;
       const pulse = Math.floor((t*20+j*17)%steps);
       for (let i=0; i<=steps; i++) {
-        const [x,y,z] = strand[i%steps];
+        const [x,y,z,sx,sy,sz] = strand[i%steps];
         const depth = z*ca-x*sa;
         const d = depth*ct+y*st;
         const k = scale*10/(10-d);
-        const X = (x*ca+z*sa)*k, Y = (y*ct-depth*st)*k;
+        const X = (x*ca+z*sa)*k*(1-morph) + sx*radius*morph;
+        const Y = (y*ct-depth*st)*k*(1-morph) + (sy*.98-sz*.2)*radius*morph;
         if (i) ctx.lineTo(X,Y);
         if (i%12===0) {
-          ctx.globalAlpha = (.28+.07*d)*(j%8 ? 1 : 2);
+          ctx.globalAlpha = (.28+.07*d)*(j%8 ? 1 : 2)*(1-.96*spread);
           if (i) ctx.stroke();
           ctx.beginPath();
           ctx.moveTo(X,Y);
         }
         if (i%4===0) {
-          ctx.globalAlpha = .46+.15*d;
-          ctx.fillRect(X,Y,1.35,1.35);
+          ctx.globalAlpha = .46+.15*d+.17*spread;
+          ctx.fillRect(X,Y,1.35+spread,1.35+spread);
         }
         if (j%6===0 && i===pulse) {
           ctx.globalAlpha = .95;
@@ -161,8 +167,15 @@
   const sizes = new ResizeObserver(resize);
   sizes.observe(stage);
   sizes.observe(hero);
+  sizes.observe(orb);
+  addEventListener('scroll', () => { if (!reduced.matches) request(); }, {passive:true});
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (!visible) {
+      ecosystem.style.opacity = '1';
+      ecosystem.inert = false;
+      previousProgress = undefined;
+    }
     request();
   }).observe(hero);
   resize();
@@ -182,7 +195,7 @@
   });
   statement.replaceChildren(...spans.flatMap(span => [span, ' ']));
   const clamp = x => Math.max(0, Math.min(x, 1));
-  const passages = [...about.querySelectorAll('.bio-story p, .code-sample, .bio-quote')];
+  const passages = [...about.querySelectorAll('.bio-story p, .bio-quote')];
   const ease = value => 1 - (1 - clamp(value)) ** 3;
   let pending = false, visible = false, previous = -1;
   function update() {
@@ -224,32 +237,156 @@
   update();
 })();
 
-// Browser equivalent of the Python example. Work in whole cents.
+// Rotate points on four latitude rings and project them onto the About canvas.
 (() => {
-  const sample = document.querySelector('.code-sample');
-  const run = sample.querySelector('button');
-  const status = sample.querySelector('output');
-  const cases = [...sample.querySelectorAll('li')];
-  run.onclick = async () => {
-    run.disabled = true;
-    status.textContent = 'Checking…';
-    const animate = matchMedia('(prefers-reduced-motion: no-preference)').matches;
-    let passed = 0;
-    cases.forEach(row => row.classList.remove('pass', 'fail'));
-    for (const row of cases) {
-      if (animate) await new Promise(resolve => setTimeout(resolve, 260));
-      const cents = Number(row.dataset.cents);
-      const count = Number(row.dataset.people);
-      const base = Math.floor(cents / count);
-      const shares = Array.from({length: count}, (_, i) => base + Number(i < cents % count));
-      const amounts = shares.map(n => '$' + (n / 100).toFixed(2));
-      const result = cents % count ? amounts.join(', ') : amounts[0] + ' each';
-      const ok = result === row.querySelector('samp').textContent &&
-        shares.reduce((sum, value) => sum + value, 0) === cents;
-      row.classList.add(ok ? 'pass' : 'fail');
-      if (ok) passed++;
+  const orb = document.querySelector('.orb');
+  const canvas = orb.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const buttons = [...orb.querySelectorAll('button')];
+  const caption = orb.nextElementSibling.querySelector('span');
+  const control = orb.nextElementSibling.querySelector('.spin');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = Math.PI*2;
+  const points = [];
+  for (const [y, count, offset] of [[-.79,3,.2],[-.31,4,.38],[.31,4,1.1],[.79,3,.9]]) {
+    for (let i=0; i<count; i++) points.push({y, angle: offset+i*tau/count});
+  }
+  let size, frame, last, visible, selected, drag, dragged;
+  let angle = 0, paused = reduced.matches;
+  function request() {
+    if (!frame && visible && size) frame = requestAnimationFrame(render);
+  }
+  function render(time) {
+    frame = null;
+    if (!visible) return;
+    if (!paused && !drag && !selected) {
+      angle += Math.min(time-last || 0,50)*.00018;
+      request();
     }
-    status.textContent = passed + ' / ' + cases.length + ' passed';
-    run.disabled = false;
+    last = time;
+    const r = size*.43;
+    ctx.clearRect(-size/2,-size/2,size,size);
+    ctx.strokeStyle = '#69e5cf55';
+    ctx.lineWidth = .8;
+    ctx.beginPath();
+    ctx.arc(0,0,r,0,tau);
+    ctx.stroke();
+    ctx.strokeStyle = '#69e5cf32';
+    for (let i=0;i<8;i++) {
+      const a = angle + i*Math.PI/8;
+      ctx.beginPath();
+      for (let k=0;k<=80;k++) {
+        const t = k*tau/80;
+        ctx.lineTo(r*Math.cos(t)*Math.cos(a),r*(Math.sin(t)*.98-Math.cos(t)*Math.sin(a)*.2));
+      }
+      ctx.stroke();
+    }
+    for (const y of [-.79,-.31,.31,.79]) {
+      const radius = r*Math.sqrt(1-y*y);
+      ctx.beginPath();
+      ctx.ellipse(0,y*r*.98,radius,radius*.2,0,0,tau);
+      ctx.stroke();
+    }
+    const nodes = points.map(({y,angle:a}) => {
+      const radius = Math.sqrt(1-y*y);
+      const z = radius*Math.sin(a+angle);
+      const x = radius*Math.cos(a+angle);
+      const v = y*.98-z*.2;
+      return {x:r*(x*.984+v*.179),y:r*(v*.984-x*.179),z:z*.98+y*.2};
+    });
+    // Keep the initials and adjacent touch targets clear near the poles.
+    for (let pass=0;pass<5;pass++) {
+      nodes.forEach((node,i) => {
+        const d = Math.hypot(node.x,node.y) || 1;
+        const push = Math.max(0,r*.50-d);
+        node.x += node.x/d*push;
+        node.y += node.y/d*push;
+        for(let j=0;j<i;j++) {
+          const other = nodes[j];
+          const dx=node.x-other.x, dy=node.y-other.y;
+          const distance=Math.hypot(dx,dy) || 1;
+          const gap=Math.max(0,Math.max(40,size*.15)-distance)/2;
+          node.x+=dx/distance*gap; node.y+=dy/distance*gap;
+          other.x-=dx/distance*gap; other.y-=dy/distance*gap;
+        }
+      });
+    }
+    ctx.beginPath();
+    nodes.forEach(({x,y,z},i) => {
+      const button = buttons[i];
+      const active = selected === button;
+      const scale = active ? 1.12 : .93+.12*z;
+      button.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) scale(${scale})`;
+      button.style.opacity = active ? 1 : .89+.11*z;
+      button.style.zIndex = active ? 30 : Math.round(12+z*10);
+      ctx.moveTo(0,0);
+      ctx.lineTo(x*.984-y*.179,x*.179+y*.984);
+    });
+    ctx.strokeStyle = '#76ffdb30';
+    ctx.stroke();
+  }
+  function highlight(button) {
+    selected?.classList.remove('selected');
+    selected = button;
+    if (button) {
+      button.classList.add('selected');
+      const label = document.createElement('strong');
+      label.textContent = button.getAttribute('aria-label');
+      caption.replaceChildren(label, ' ' + button.dataset.note);
+    } else caption.textContent = 'Select a technology to explore my work.';
+    request();
+  }
+  buttons.forEach(button => {
+    button.onpointerenter = e => { if (e.pointerType==='mouse' && !drag) highlight(button); };
+    button.onpointerleave = e => { if (e.pointerType==='mouse' && !button.matches(':focus-visible')) highlight(null); };
+    button.onfocus = () => highlight(button);
+    button.onblur = () => highlight(null);
+    button.onclick = e => { if (!dragged || !e.detail) highlight(button); };
+  });
+  orb.onpointerdown = e => {
+    if (!e.isPrimary) return;
+    dragged = false;
+    if (e.target === orb || e.target === canvas) orb.setPointerCapture(e.pointerId);
+    drag = {x:e.clientX, angle, id:e.pointerId};
   };
+  orb.onpointermove = e => {
+    if (!drag || e.pointerId!==drag.id) return;
+    const dx=e.clientX-drag.x;
+    if (!dragged && Math.abs(dx)<5) return;
+    if (!dragged) {
+      orb.setPointerCapture(e.pointerId);
+      dragged=true;
+      highlight(null);
+    }
+    angle = drag.angle-dx/size*4;
+    request();
+  };
+  orb.onpointerup = orb.onpointercancel = orb.onlostpointercapture = () => {
+    drag = null;
+    request();
+  };
+  orb.onpointerleave = e => {
+    if (!orb.hasPointerCapture(e.pointerId)) drag = null;
+  };
+  function setPaused(value) {
+    paused = value;
+    control.textContent = paused ? '▷' : 'Ⅱ';
+    control.setAttribute('aria-label',paused ? 'Start rotation' : 'Pause rotation');
+    request();
+  }
+  control.onclick = () => { highlight(null); setPaused(!paused); };
+  reduced.onchange = () => setPaused(reduced.matches);
+  setPaused(paused);
+  new ResizeObserver(() => {
+    size = orb.clientWidth;
+    const ratio = Math.min(devicePixelRatio,2);
+    canvas.width = canvas.height = size*ratio;
+    ctx.setTransform(ratio,0,0,ratio,canvas.width/2,canvas.height/2);
+    ctx.rotate(-.18);
+    request();
+  }).observe(orb);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    request();
+  }).observe(orb);
 })();
