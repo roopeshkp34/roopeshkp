@@ -30,32 +30,17 @@
 .work-panel p { color: #c3cbd3; line-height: 1.55; max-width: 42ch; margin: 1.5em 0 1em }
 .work-copy { font-size: clamp(17px,1.4vw,24px) }
 .work-panel small { display: block; font: 400 clamp(12px,.9vw,16px)/1.8 var(--mono); color: #abb7c2 }
-.work-panel :is(button, .case-link) {
+.work-panel :is(button:where(.receipt *), .case-link) {
   cursor: pointer; font: 600 16px var(--sans); background: var(--accent);
   border: none; border-radius: 40px; color: #080b0f; padding: 14px 22px; margin-top: 4svh;
 }
-.work-panel :is(button, .case-link) span { margin-left: 18px }
-.work-panel :is(button, .case-link):hover { background: white }
+.work-panel :is(button:where(.receipt *), .case-link) span { margin-left: 18px }
+.work-panel :is(button:where(.receipt *), .case-link):hover { background: white }
 .work-art {
   grid-area: 1 / 2 / 3 / 3; width: 100%; max-height: 75svh;
   stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linejoin: round;
   mask-image: radial-gradient(ellipse, black 52%, transparent 73%);
 }
-.work-art .glass { fill: color-mix(in srgb, var(--accent) 10%, #080b0f) }
-.work-art .bright { stroke-width: 5; filter: drop-shadow(0 0 8px var(--accent)) }
-.work-art .bars { stroke-width: 15; stroke-dasharray: 210 }
-.work-art .routes { stroke-width: 3; stroke-dasharray: 10 14 }
-@media (prefers-reduced-motion: no-preference) {
-  .work-panel .lift { animation: hoverArt 4s ease-in-out infinite alternate }
-  .work-panel .routes { animation: signal 1s linear infinite }
-  .work-panel .scan { animation: scanPage 3s ease-in-out infinite alternate }
-  .work-panel .bars { animation: measure 4s ease-in-out infinite alternate }
-  .work-panel:not(.is-active) :is(.lift, .routes, .scan, .bars) { animation-play-state: paused }
-}
-@keyframes hoverArt { to { transform: translateY(-24px) } }
-@keyframes signal { to { stroke-dashoffset: -48 } }
-@keyframes scanPage { to { transform: translateY(180px) } }
-@keyframes measure { from { stroke-dashoffset: 165 } to { stroke-dashoffset: 0 } }
 @media (max-width: 760px) {
   .work-panel { padding: 3svh 6vw 5svh }
   .work-panel header { gap: 10px; font-size: 11px }

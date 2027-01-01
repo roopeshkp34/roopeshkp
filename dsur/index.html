@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="../cases/case.css">
 <script defer src="../cases/case.js"></script>
+<link rel="stylesheet" href="../demos.css">
+<script defer src="../demos.js"></script>
 </head>
 <body class="engineering" style="--mint:#bab1ff">
 <header>
@@ -31,27 +33,7 @@
       <p>I built a Python prototype to populate recurring sections of Development Safety Update Reports from structured data.</p>
       <a class="demo" href="#pipeline">Trace a report ↓</a>
     </div>
-    <svg viewBox="0 0 600 480" class="case-art" aria-hidden="true">
-    <defs>
-      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
-        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
-      </pattern>
-      <g id="tile">
-        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
-        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
-      </g>
-    </defs>
-
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 240) rotate(-14) skewX(8)">
-<rect class="glass" x="-125" y="-120" width="250" height="305" rx="16"/>
-<rect class="glass" x="-110" y="-140" width="250" height="305" rx="16"/>
-<g class="lift"><rect class="glass" x="-95" y="-160" width="250" height="305" rx="16"/>
-<path class="bright" d="M-60 -113H44M-60 -91H6"/>
-<path opacity=".5" stroke-width="6" d="M-60 -47H115M-60 -24H115M-60 -1H71M-60 62H14M-60 85H14"/>
-<circle cx="83" cy="77" r="35"/><path class="bright" d="M67 77l12 11 21 -24"/>
-<path class="scan bright" d="M-135 -85H195"/></g></g>
-      </svg>
+    <div class="project-demo" data-project="dsur"></div>
   </section>
   <section id="pipeline">
     <h2>From data to draft</h2>

@@ -42,7 +42,6 @@
   const stats = document.querySelector('#stats');
   const architecture = document.querySelector('#architecture');
   const contact = document.querySelector('#contact');
-  const signature = contact.querySelector('.signature');
   const sections = [stats, architecture, contact];
   const visible = new Set();
   let frame;
@@ -52,7 +51,6 @@
       const top = section.getBoundingClientRect().top;
       const travel = Math.min(innerHeight * .65, section.offsetHeight);
       const progress = motion.matches ? Math.min(1, Math.max(0, (innerHeight - top) / travel)) : 1;
-      if (section === contact) signature.style.setProperty('--draw', 1 - progress);
       if (section === stats) {
         [...stats.children].forEach((link, i) => {
           const amount = Math.min(1, Math.max(0, progress * 2.2 - i * .15));

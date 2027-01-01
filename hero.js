@@ -195,7 +195,7 @@
   });
   statement.replaceChildren(...spans.flatMap(span => [span, ' ']));
   const clamp = x => Math.max(0, Math.min(x, 1));
-  const passages = [...about.querySelectorAll('.bio-story p, .bio-quote')];
+  const passages = [...about.querySelectorAll('.bio-story p')];
   const ease = value => 1 - (1 - clamp(value)) ** 3;
   let pending = false, visible = false, previous = -1;
   function update() {
@@ -294,7 +294,7 @@
       const v = y*.98-z*.2;
       return {x:r*(x*.984+v*.179),y:r*(v*.984-x*.179),z:z*.98+y*.2};
     });
-    // Keep the initials and adjacent touch targets clear near the poles.
+    // Leave the center open and keep adjacent touch targets apart.
     for (let pass=0;pass<5;pass++) {
       nodes.forEach((node,i) => {
         const d = Math.hypot(node.x,node.y) || 1;

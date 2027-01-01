@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="../cases/case.css">
 <script defer src="../cases/case.js"></script>
+<link rel="stylesheet" href="../demos.css">
+<script defer src="../demos.js"></script>
 </head>
 <body class="engineering" style="--mint:#65ffd2">
 <header>
@@ -31,23 +33,7 @@
       <p>At ThoughtMinds, I designed a central coordinator for specialist agents and added controls that make database queries easier to review.</p>
       <a class="demo" href="#pipeline">Trace a review ↓</a>
     </div>
-    <svg viewBox="0 0 600 480" class="case-art" aria-hidden="true">
-    <defs>
-      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
-        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
-      </pattern>
-      <g id="tile">
-        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
-        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
-      </g>
-    </defs>
-
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 250)">
-<g class="routes"><path d="M0 0L190 105"/><path d="M0 0L-190 105"/><path d="M0 0L190 -105"/><path d="M0 0L-190 -105"/></g><g transform="translate(190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g>
-<use href="#tile" y="35"/><g class="lift"><use href="#tile"/><use href="#tile" y="-26"/>
-<path class="bright" d="M-44 -25L0 -50L44 -25L0 0Z M0 -50V0M-44 -25H44"/></g></g>
-      </svg>
+    <div class="project-demo" data-project="finance"></div>
   </section>
   <section id="pipeline">
     <h2>A customer verification request</h2>

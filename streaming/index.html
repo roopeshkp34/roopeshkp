@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="../cases/case.css">
 <script defer src="../cases/case.js"></script>
+<link rel="stylesheet" href="../demos.css">
+<script defer src="../demos.js"></script>
 </head>
 <body class="engineering" style="--mint:#8bcfff">
 <header>
@@ -31,28 +33,7 @@
       <p>At GenPro Research, I built bidirectional updates with Tornado WebSockets and Socket.IO, and one-way streams with FastAPI and Server-Sent Events.</p>
       <a class="demo" href="#pipeline">Compare the paths ↓</a>
     </div>
-    <svg viewBox="0 0 600 480" class="case-art" aria-hidden="true">
-    <defs>
-      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
-        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
-      </pattern>
-      <g id="tile">
-        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
-        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
-      </g>
-    </defs>
-
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g class="glass">
-          <rect x="96" y="97" width="408" height="126" rx="16"/>
-          <rect x="96" y="287" width="408" height="96" rx="16"/>
-        </g>
-        <path class="bright" d="M127 164h52l14 -24 22 51 24 -65 18 38h46l14 -24 22 51 24 -65 18 38h88"/>
-        <path class="routes" d="M210 223v64M256 287v-64M390 223v64"/>
-        <g fill="currentColor" stroke="none" font-size="20" text-anchor="middle">
-          <text x="232" y="342">WebSockets</text><text x="390" y="342">SSE</text>
-        </g>
-      </svg>
+    <div class="project-demo" data-project="streaming"></div>
   </section>
   <section id="pipeline">
     <h2>Two ways to deliver a live update</h2>

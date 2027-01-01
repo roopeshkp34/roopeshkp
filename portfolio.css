@@ -65,13 +65,19 @@ button { cursor: pointer; font: inherit; color: inherit; background: none; borde
 .route-view p { margin: 0 auto; max-width: 43ch; min-height: 6.2em }
 #contact {
   display: flex; flex-direction: column; justify-content: center; min-height: 95svh;
-  background: radial-gradient(ellipse at 78% 42%,#0b2728,transparent 48%);
+  background: #06090b;
 }
-#contact h2 { font-size: 11vw; margin-bottom: 4svh }
-.signature { position: absolute; width: 40%; right: 5%; top: 42%; transform: translateY(-50%); stroke: #65ffd289; pointer-events: none }
+#contact h2 { font-size: min(10vw,172px); max-width: 12ch; text-wrap: balance; margin-bottom: 32px }
+#contact .invitation { max-width: 48ch; margin: 0 0 32px; line-height: 1.55 }
 .reach { position: relative }
 .email { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; position: relative }
-.email a { font-size: clamp(18px,2.65vw,52px); letter-spacing: -.04em }
+.email a { font-size: clamp(16px,3vw,54px); letter-spacing: -.04em; color:var(--mint);
+  background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .email a { transition:background-size .32s ease }
+}
+.email a:is(:hover,:focus-visible) { background-size:100% 1px }
 #copy-email { border: 1px solid #42615f; width: 44px; height: 44px; border-radius: 50%; color: var(--mint) }
 #copy-email:hover { color: #06090b; background: var(--mint) }
 #copy-email svg { vertical-align: middle }
@@ -88,9 +94,11 @@ footer { position: absolute; inset: auto 7vw 0; justify-content: space-between; 
   #architecture { padding-block: 9svh 5svh }
   .route-nodes { gap: 36px }
   .route-nodes span + span::before { height: 36px }
-  #contact { padding-block: 6svh 110px; justify-content: start; min-height: auto }
-  #contact h2 { font-size: 16vw }
-  .signature { position: static; transform: none; width: 40%; margin: 0 0 24px -4% }
+  #contact { padding-block: max(96px,14svh) 120px; min-height: 92svh }
+  #contact h2 { font-size: 13.5vw }
+  .email a { font-size: 5.45vw }
+  #copy-email { flex-shrink: 0 }
+  #contact .invitation { max-width: 100% }
   .reach nav { justify-content: space-between; font-size: 16px }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -100,7 +108,6 @@ footer { position: absolute; inset: auto 7vw 0; justify-content: space-between; 
   @keyframes packet { 0% { transform: translateY(-34px); opacity: 0 } 15%,45% { opacity: 1 } 50%,100% { transform: translateY(0); opacity: 0 } }
   .route-view.changed { animation: route-in .36s ease-out }
   @keyframes route-in { from { opacity: .45; transform: translateY(10px) } }
-  .signature use { stroke-dasharray: 1; stroke-dashoffset: var(--draw,0) }
 }
 
 /* Floating navigation */

@@ -46,9 +46,8 @@
   // Decide before first paint so the fully rendered hero never flashes first.
   try {
     if (!location.hash && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        !localStorage.getItem('rk-intro-v1')) {
+        !localStorage.getItem('name-intro-v1')) {
       document.documentElement.classList.add('rk-opening');
-      setTimeout(() => { if (!document.getElementById('rk-particles')) document.documentElement.classList.remove('rk-opening'); }, 3000);
     }
   } catch { /* Storage unavailable: show the hero immediately. */ }
 </script>
@@ -67,6 +66,8 @@
 <script defer src="work.js"></script>
 <link rel="stylesheet" href="career.css">
 <script defer src="career.js"></script>
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
 </head>
 <body>
 <div class="reading-line" aria-hidden="true"></div>
@@ -100,7 +101,7 @@
       <div class="identity">
         <h1>Roopesh <br>KP<span>.</span></h1>
         <p>Senior Backend &amp; AI Engineer</p>
-        <div>Python, distributed systems and real-time applications</div>
+        <div>I build Python backends and real-time systems.<br>Currently at ThoughtMinds.</div>
       </div>
     </div>
     <div class="baseline">
@@ -119,14 +120,13 @@
   <div class="bio-details">
     <div class="bio-story">
       <h3 class="statement">Hey, I’m Roopesh.</h3>
-      <p>I’m a Senior Software Engineer in Kochi, India. For six years, I’ve built Python backends for everything from live data feeds to trade finance.</p>
-      <p>At <strong>ThoughtMinds</strong>, I design AI agents that help teams verify customers and investigate potential fraud.</p>
-      <p>Outside work, I built <a href="#billsplitai">BillSplitAI</a> to split restaurant bills with friends. It turns receipt photos into itemized bills and keeps track of who owes what.</p>
+      <p>I live in Kochi, India. Over the past six years, I’ve worked on everything from live data feeds to trade finance.</p>
+      <p>At <strong>ThoughtMinds</strong>, I build AI agents for customer verification and fraud reviews. One part of my job is making sure a reviewer can see the SQL behind an answer.</p>
+      <p>Dinner with friends gave me a smaller problem to solve. Who ordered what, and who still owes me? I built <a href="#billsplitai">BillSplitAI</a> so we can start with a photo of the receipt.</p>
     </div>
     <figure class="ecosystem" aria-label="My technology stack">
       <div class="orb" role="group" aria-label="Explore technologies">
         <canvas aria-hidden="true"></canvas>
-        <div class="monogram" aria-hidden="true"><img src="rk.svg" alt="" width="196" height="104" style="display:block;width:1.7em;height:auto"></div>
         <button type="button" data-note="Package services for consistent deployments." aria-label="Docker"><img src="uploads/tech/docker.svg" alt="" width="36" height="36"></button>
         <button type="button" data-note="Build the BillSplitAI receipt editor." aria-label="React"><img src="uploads/tech/react.svg" alt="" width="36" height="36"></button>
         <button type="button" data-note="Track changes across my projects." aria-label="Git"><img src="uploads/tech/git.svg" alt="" width="36" height="36"></button>
@@ -148,7 +148,6 @@
       </figcaption>
     </figure>
   </div>
-  <p class="bio-quote">“I want the next engineer on call to understand my code at 3 AM.”</p>
   <div class="bio-links">
     <a href="#projects">Explore my work <span>↓</span></a>
     <a href="uploads/Roopesh Resume.pdf" download>Download résumé <span>↗</span></a>
@@ -164,17 +163,6 @@
 
 
 <section id="projects" aria-label="Selected work">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
-        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
-      </pattern>
-      <g id="tile">
-        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
-        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
-      </g>
-    </defs>
-  </svg>
   <div id="billsplitai" class="work-anchor"></div>
   <article class="work-panel" style="--accent: #ffb781" aria-labelledby="billsplitai-title">
     <header><span>Selected work</span><nav aria-label="Choose project"><a href="#billsplitai" aria-label="BillSplitAI" aria-current="true"></a><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#streaming" aria-label="Real-Time Data Streaming"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a></nav><span>01 / 04</span></header>
@@ -211,15 +199,9 @@
     <header><span>Selected work</span><nav aria-label="Choose project"><a href="#billsplitai" aria-label="BillSplitAI"></a><a href="#finance" aria-label="AI Trade Finance Automation" aria-current="true"></a><a href="#streaming" aria-label="Real-Time Data Streaming"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a></nav><span>02 / 04</span></header>
     <div class="work-body">
       <h2 id="finance-title">AI Trade Finance Automation</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 250)">
-<g class="routes"><path d="M0 0L190 105"/><path d="M0 0L-190 105"/><path d="M0 0L190 -105"/><path d="M0 0L-190 -105"/></g><g transform="translate(190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g>
-<use href="#tile" y="35"/><g class="lift"><use href="#tile"/><use href="#tile" y="-26"/>
-<path class="bright" d="M-44 -25L0 -50L44 -25L0 0Z M0 -50V0M-44 -25H44"/></g></g>
-      </svg>
+      <div class="project-demo" data-project="finance"></div>
       <div class="work-copy">
-        <p>At ThoughtMinds, I built a network of AI agents to help compliance teams check customer identities and investigate potential fraud.</p>
+        <p>I added a query history to our AI workflow at ThoughtMinds. A reviewer can now follow a customer check from the original question to the records behind the answer.</p>
         <small>AutoGen · MCP · LangGraph · FastAPI · PostgreSQL</small>
         <a href="finance/" class="case-link">View case study <span>↗</span></a>
       </div>
@@ -230,20 +212,9 @@
     <header><span>Selected work</span><nav aria-label="Choose project"><a href="#billsplitai" aria-label="BillSplitAI"></a><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#streaming" aria-label="Real-Time Data Streaming" aria-current="true"></a><a href="#dsur" aria-label="DSUR Automation Prototype"></a></nav><span>03 / 04</span></header>
     <div class="work-body">
       <h2 id="streaming-title">Real-Time Data Streaming</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g class="glass">
-          <rect x="96" y="97" width="408" height="126" rx="16"/>
-          <rect x="96" y="287" width="408" height="96" rx="16"/>
-        </g>
-        <path class="bright" d="M127 164h52l14 -24 22 51 24 -65 18 38h46l14 -24 22 51 24 -65 18 38h88"/>
-        <path class="routes" d="M210 223v64M256 287v-64M390 223v64"/>
-        <g fill="currentColor" stroke="none" font-size="20" text-anchor="middle">
-          <text x="232" y="342">WebSockets</text><text x="390" y="342">SSE</text>
-        </g>
-      </svg>
+      <div class="project-demo" data-project="streaming"></div>
       <div class="work-copy">
-        <p>At GenPro Research, I built live updates for interactive applications and one-way streams for clients that only needed to listen.</p>
+        <p>At GenPro Research, I used WebSockets when a screen needed to talk back to the server. For read-only feeds, I used Server-Sent Events.</p>
         <small>Tornado · WebSockets · Socket.IO · FastAPI · SSE</small>
         <a href="streaming/" class="case-link">View case study <span>↗</span></a>
 
@@ -255,19 +226,9 @@
     <header><span>Selected work</span><nav aria-label="Choose project"><a href="#billsplitai" aria-label="BillSplitAI"></a><a href="#finance" aria-label="AI Trade Finance Automation"></a><a href="#streaming" aria-label="Real-Time Data Streaming"></a><a href="#dsur" aria-label="DSUR Automation Prototype" aria-current="true"></a></nav><span>04 / 04</span></header>
     <div class="work-body">
       <h2 id="dsur-title">DSUR Automation Prototype</h2>
-      <svg viewBox="0 0 600 480" class="work-art" aria-hidden="true">
-        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
-        <g transform="translate(300 240) rotate(-14) skewX(8)">
-<rect class="glass" x="-125" y="-120" width="250" height="305" rx="16"/>
-<rect class="glass" x="-110" y="-140" width="250" height="305" rx="16"/>
-<g class="lift"><rect class="glass" x="-95" y="-160" width="250" height="305" rx="16"/>
-<path class="bright" d="M-60 -113H44M-60 -91H6"/>
-<path opacity=".5" stroke-width="6" d="M-60 -47H115M-60 -24H115M-60 -1H71M-60 62H14M-60 85H14"/>
-<circle cx="83" cy="77" r="35"/><path class="bright" d="M67 77l12 11 21 -24"/>
-<path class="scan bright" d="M-135 -85H195"/></g></g>
-      </svg>
+      <div class="project-demo" data-project="dsur"></div>
       <div class="work-copy">
-        <p>My prototype automates recurring sections of drug safety reports, saving the regulatory affairs team about 30 hours each month.</p>
+        <p>I built a Python prototype to fill in recurring sections of drug safety reports. The team could keep reviewing drafts in Word and save about 30 hours a month.</p>
         <small>Python · python-docx · Slate.js · FastAPI</small>
         <a href="dsur/" class="case-link">View case study <span>↗</span></a>
       </div>
@@ -455,12 +416,9 @@
 </section>
 
 <section id="contact" aria-labelledby="contact-title">
-  <svg class="signature" aria-hidden="true" viewBox="0 0 460 300" fill="none">
-    <defs><path id="rk" pathLength="1" d="M48 255V45H142C239 45 239 159 142 159H48M133 159L207 255M256 45V255M411 45L256 169M320 118L415 255"/></defs>
-    <use href="#rk"/>
-  </svg>
   <div class="reach">
-    <h2 id="contact-title">Let’s talk<span>.</span></h2>
+    <h2 id="contact-title">Have something in mind<span>?</span></h2>
+    <p class="invitation">I’m open to backend and AI engineering roles. I’d also love to hear what you’re building.</p>
     <div class="email">
       <a href="mailto:roopeshkp34@gmail.com">roopeshkp34@gmail.com</a>
       <button hidden id="copy-email" aria-label="Copy email address" title="Copy email address">
