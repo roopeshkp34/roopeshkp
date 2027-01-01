@@ -61,3 +61,45 @@ samp { display:block; margin-top:21px; font:14px/1.6 var(--mono) }
   .engineering .cover { grid-template-columns:100%; gap:24px }
   .engineering h1 { font-size:clamp(38px,10.6vw,70px) }
 }
+
+/* Receipt reconciliation */
+.rounding,.trace,.comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7% }
+.rounding { align-items:center }
+.ledger {
+  background:#fff5e6; color:#241911; padding:clamp(18px,3vw,44px);
+  border-block:5px dotted #271d14; font:clamp(14px,1.35vw,20px)/1.6 var(--mono);
+}
+.ledger label { font:600 clamp(17px,1.6vw,24px) var(--sans) }
+.ledger select { font:inherit; color:inherit; background:#ffcd9f; padding:7px; border:1px solid; border-radius:5px }
+.ledger select:focus-visible { outline-color:#241911 }
+.ledger output,.ledger span,.ledger strong { display:block }
+.ledger span { margin:24px 0 4px; font:16px var(--sans) }
+.ledger strong { border-top:1px dashed; margin-top:24px; padding-top:15px; font-size:1.4em }
+
+/* Link each review to the selected sample in the audit log. */
+#checks { scroll-margin-top:8vh }
+.trace,.comparison,.report-story dl { margin-block:clamp(36px,5vw,72px) }
+.trace aside { align-self:start; padding:clamp(18px,3vw,42px); background:#0d1b1c; border-left:2px solid var(--mint) }
+.trace pre { white-space:pre-wrap; overflow-wrap:anywhere; font:clamp(12px,1.2vw,17px)/1.8 var(--mono) }
+.trace b,.trace a { color:var(--mint) }
+.trace a { display:inline-block; margin-top:24px; text-decoration:underline; text-underline-offset:5px }
+.review>p,.report-story>p,.protocols>p { max-width:64ch }
+.comparison>div { border-top:1px solid #496479; padding-top:26px }
+.comparison samp { font-size:clamp(18px,2vw,30px) }
+.protocols summary { cursor:pointer; color:var(--mint); font-size:clamp(19px,2vw,32px); padding:12px 0 }
+.report-story dl { display:grid; grid-template-columns:1fr 2fr }
+.report-story :is(dt,dd) { border-top:1px solid #353342; padding:30px 0; margin:0 }
+.report-story dt { font-size:clamp(22px,2vw,36px); letter-spacing:-.04em }
+.report-story dd { line-height:1.6; color:#c7c6d0 }
+.impact { display:flex; align-items:center; gap:5vw }
+.impact strong { font:500 9vw/1 var(--sans); letter-spacing:-.075em; white-space:nowrap; color:var(--mint) }
+.impact p { max-width:28ch; margin:0 }
+@media(max-width:850px){
+  .rounding,.trace,.comparison { grid-template-columns:100%; gap:32px }
+  .report-story dl { display:block }
+  .report-story dd { border:0; padding:0 0 24px }
+  .report-story dt { padding:24px 0 10px }
+  .impact { display:block }
+  .impact strong { font-size:15vw }
+  .impact p { margin-top:12px }
+}

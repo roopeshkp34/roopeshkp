@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="../cases/case.css">
-<script defer src="../cases/case.js"></script>
 <link rel="stylesheet" href="../demos.css">
 <script defer src="../demos.js"></script>
 </head>
@@ -31,59 +30,31 @@
       <h1>Real-Time Data Streaming</h1>
       <p>When does a browser need a two-way conversation, and when should it just listen?</p>
       <p>At GenPro Research, I built bidirectional updates with Tornado WebSockets and Socket.IO, and one-way streams with FastAPI and Server-Sent Events.</p>
-      <a class="demo" href="#pipeline">Compare the paths ↓</a>
+      <a class="demo" href="#pipeline">See the trade-offs ↓</a>
     </div>
     <div class="project-demo" data-project="streaming"></div>
   </section>
-  <section id="pipeline">
-    <h2>Two ways to deliver a live update</h2>
-    <p>Follow an example client connection. The WebSocket and SSE steps show alternative paths for different screens.</p>
-    <div class="path" role="group" aria-label="Real-Time Data Streaming walkthrough">
-      <button aria-pressed="true">Connect<small>Browser</small></button>
-      <button aria-pressed="false">Choose<small>Direction</small></button>
-      <button aria-pressed="false">Two-way<small>WebSockets</small></button>
-      <button aria-pressed="false">One-way<small>FastAPI + SSE</small></button>
-      <button aria-pressed="false">Render<small>Client</small></button>
-    </div>
-    <div class="explanation">
-      <div aria-live="polite">
-        <article>
-          <h3>Open a live view</h3>
-          <p>A browser needs updates as they happen. The first design question is whether the user also needs to send messages over the same connection.</p>
-          <samp>Browser → service</samp>
-        </article>
-        <article hidden>
-          <h3>Identify who sends events</h3>
-          <p>An interactive view sends and receives messages. A read-only feed only needs to receive them. That distinction determines the connection type.</p>
-          <samp>Two-way messages or one-way feed</samp>
-        </article>
-        <article hidden>
-          <h3>Exchange live messages</h3>
-          <p>I used Tornado WebSockets and Socket.IO for interactive views. Both the browser and the service can send updates over an open connection.</p>
-          <samp>Browser ↔ server</samp>
-        </article>
-        <article hidden>
-          <h3>Stream server events</h3>
-          <p>For a feed, I used FastAPI and Server-Sent Events. The browser opens an HTTP stream and receives events as they arrive.</p>
-          <samp>Browser ← server</samp>
-        </article>
-        <article hidden>
-          <h3>Update the view</h3>
-          <p>In either design the interface can apply an incoming update without waiting for the next polling interval. The difference is how the browser sends anything back.</p>
-          <samp>Incoming event → updated view</samp>
-        </article>
+  <section id="pipeline" class="protocols">
+    <h2>Who sends the next message?</h2>
+    <p>At GenPro Research I built both kinds of connection. The tricky part was that two screens could look equally live while needing very different things from the backend.</p>
+    <div class="comparison">
+      <div>
+        <h3>An interactive screen</h3>
+        <samp>Browser ⟷ Server</samp>
+        <p>I used Tornado WebSockets and Socket.IO for screens where the browser also sent messages during a session. With a connection open, either side could send the next update.</p>
+        <p>That flexibility comes with work on both ends. The client and server have to agree on what each incoming message means.</p>
       </div>
-      <button class="advance">Next step →</button>
+      <div>
+        <h3>A read-only feed</h3>
+        <samp>Browser ⟵ Server</samp>
+        <p>I used FastAPI to send Server-Sent Events over HTTP. Once the browser subscribed, it could listen for updates without polling for each one.</p>
+        <p>An occasional edit can still go through an ordinary HTTP request. I’d choose the two-way connection when sending messages back becomes a regular part of the interaction.</p>
+      </div>
     </div>
-  </section>
-  <section class="decisions">
-    <h2>Engineering decisions</h2>
-    <div>
-      <h3>Why keep two approaches?</h3>
-      <p>WebSockets support frequent messages in both directions. SSE keeps a read-only feed on HTTP. If a user occasionally needs to submit a change, a separate HTTP request can handle it.</p>
-      <h3>What if the connection drops?</h3>
-      <p>A reconnect only restores the transport. A client that needs a complete history must also decide whether to request missed events or refresh its current state.</p>
-    </div>
+    <details>
+      <summary>What about an update missed during a disconnect?</summary>
+      <p>Imagine a client that sees event 41 and reconnects at event 44. For a current value, I’d refresh the latest snapshot. For an event history, I’d ask for events 42 and 43 as well. That choice depends on what the screen promises the user. Reconnecting alone can’t make it for me.</p>
+    </details>
   </section>
   <nav><a href="../#streaming">← Back to projects</a><a href="../dsur/">DSUR Automation →</a></nav>
 </main>

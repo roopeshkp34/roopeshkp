@@ -34,6 +34,13 @@
 <b>WHERE</b> customer_id = 17
   <b>AND</b> status = '${status}'</pre>
         <div>${result}</div>`;
+      const evidence = document.querySelector('#evidence');
+      if (evidence) {
+        const context = index === 0
+          ? 'D-018 has expired. This check only looked for expired documents. It says nothing about the customer’s payment history.'
+          : 'P-042 was flagged for review. The flag tells the reviewer which payment to inspect. It does not establish fraud.';
+        evidence.innerHTML = `<pre>${audit.querySelector('pre').innerHTML}</pre><p>${context}</p>`;
+      }
       reveal(audit);
     }
     buttons.forEach((button,i) => button.onclick = () => execute(i));

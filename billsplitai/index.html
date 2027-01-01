@@ -81,15 +81,24 @@
       <button class="advance">Next step →</button>
     </div>
   </section>
-  <section class="decisions">
-    <h2>Engineering decisions</h2>
+  <section class="rounding">
     <div>
-      <h3>Why poll every two seconds?</h3>
-      <p>The app only needs to know when a short job changes state. Polling keeps the client simple, at the cost of extra requests and a short delay before the result appears.</p>
-      <h3>What happens to the last cent?</h3>
-      <p>Rounding $23 ÷ 3 to $7.67 for everyone would charge one cent too much. I distribute the remaining cents across shares so the final sum matches the receipt.</p>
-      <h3>Why store a balance separately?</h3>
-      <p>Reading a pair’s current balance avoids replaying every past expense. The trade-off is keeping that balance in sync when someone pays back part of a debt, settles a single expense or pays in full.</p>
+      <h2>The extra cent</h2>
+      <p>I built BillSplitAI for dinners with friends. Even with a perfectly scanned receipt, I had a bug to fix. Three people looking at their individual shares could each see a reasonable amount, yet together they’d pay a cent too much.</p>
+      <p>I changed how I calculate the final breakdown. I round each person’s total down to whole cents, then give the leftover cents to the people with the largest fractional remainders. That works when friends split different items by quantity or percentage, too.</p>
+    </div>
+    <div class="ledger">
+      <label>Split $23 between <select id="diners"><option>2</option><option selected>3</option><option>4</option><option>6</option><option>7</option></select> friends</label>
+      <output for="diners" aria-live="polite"></output>
+    </div>
+  </section>
+  <section class="decisions">
+    <h2>After the split</h2>
+    <div>
+      <h3>What if a friend pays back only part?</h3>
+      <p>I expanded the settlement flow so a friend could pay a specific expense, make a partial payment or clear the whole balance. I use the same key for a pair of friends whichever one paid for dinner. That makes the current balance quick to read, but every settlement has to update it too.</p>
+      <h3>Where I kept things simple</h3>
+      <p>While a photo is processing, I check the job every two seconds. That adds a little delay and a few extra requests. For a single receipt, I was happy to make that trade to keep the client simple.</p>
     </div>
   </section>
   <nav><a href="../#billsplitai">← Back to projects</a><a href="../finance/">AI Trade Finance →</a></nav>

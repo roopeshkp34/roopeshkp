@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="../cases/case.css">
-<script defer src="../cases/case.js"></script>
 <link rel="stylesheet" href="../demos.css">
 <script defer src="../demos.js"></script>
 </head>
@@ -31,59 +30,27 @@
       <h1>AI Trade Finance Automation</h1>
       <p>How can a reviewer trace an AI-assisted answer back to the query behind it?</p>
       <p>At ThoughtMinds, I designed a central coordinator for specialist agents and added controls that make database queries easier to review.</p>
-      <a class="demo" href="#pipeline">Trace a review ↓</a>
+      <a class="demo" href="#pipeline">Follow the evidence ↓</a>
     </div>
-    <div class="project-demo" data-project="finance"></div>
+    <div id="checks" class="project-demo" data-project="finance"></div>
   </section>
-  <section id="pipeline">
-    <h2>A customer verification request</h2>
-    <p>This example shows how the pieces fit together, from routing a question to inspecting its supporting evidence.</p>
-    <div class="path" role="group" aria-label="AI Trade Finance Automation walkthrough">
-      <button aria-pressed="true">Request<small>KYC</small></button>
-      <button aria-pressed="false">Route<small>AutoGen</small></button>
-      <button aria-pressed="false">Retrieve<small>LangGraph</small></button>
-      <button aria-pressed="false">Query<small>MCP</small></button>
-      <button aria-pressed="false">Inspect<small>SQL audit</small></button>
-    </div>
-    <div class="explanation">
-      <div aria-live="polite">
-        <article>
-          <h3>Define the question</h3>
-          <p>A trade finance team needs to check a customer’s documents. Customer verification, potential fraud and customer support call for different kinds of information.</p>
-          <samp>Example · Which customer records need review?</samp>
-        </article>
-        <article hidden>
-          <h3>Choose a specialist</h3>
-          <p>I used a hub-and-spoke design so a coordinator can delegate the question to an agent with a specific role. A verification request goes to the KYC specialist.</p>
-          <samp>Coordinator → KYC agent</samp>
-        </article>
-        <article hidden>
-          <h3>Find the relevant context</h3>
-          <p>I built modular agents with LangGraph, LangChain and OpenAI. Retrieval gives an agent relevant source material to work with across multiple turns.</p>
-          <samp>Question + retrieved context</samp>
-        </article>
-        <article hidden>
-          <h3>Call a tool</h3>
-          <p>MCP connects the agent to tools. When an answer requires a database query, execution monitoring helps flag risky operations.</p>
-          <samp>Tool request → monitored query</samp>
-        </article>
-        <article hidden>
-          <h3>Review the evidence</h3>
-          <p>SQL audit trails and query explanations help reviewers inspect what the system asked the database and why. The agent supports the review process.</p>
-          <samp>Result + query history + explanation</samp>
-        </article>
+  <section id="pipeline" class="review">
+    <h2>How I made an answer reviewable</h2>
+    <p>At ThoughtMinds, I had two separate problems to solve. Which agent should handle a question? And how could someone on the trade finance team check what that agent actually looked up?</p>
+    <div class="trace">
+      <div>
+        <h3>Routing the question</h3>
+        <p>I used AutoGen to coordinate agents for customer verification, fraud review and customer support. The distinction matters even for one customer. An expired document and a flagged payment call for different checks.</p>
+        <p>I built the agents with LangGraph, LangChain and OpenAI to retrieve context across turns. MCP connected them to tools. A routing mistake could still produce a plausible answer, so I wanted the reviewer to see the query behind it.</p>
       </div>
-      <button class="advance">Next step →</button>
+      <aside>
+        <b>Selected sample query</b>
+        <div id="evidence" aria-live="polite"></div>
+        <a href="#checks">Change the check ↑</a>
+      </aside>
     </div>
-  </section>
-  <section class="decisions">
-    <h2>Engineering decisions</h2>
-    <div>
-      <h3>Why a central coordinator?</h3>
-      <p>A single routing point makes the division of work explicit. It also makes routing a critical decision. A misclassified request can send a specialist the wrong task.</p>
-      <h3>What belongs in the audit trail?</h3>
-      <p>The final answer alone cannot tell a reviewer how the system queried the data. I added SQL history and explanations so the team can examine that step directly.</p>
-    </div>
+    <h3>What I kept in the audit trail</h3>
+    <p>I added SQL history and query explanations so reviewers could compare the question with the actual filters. I also added risk monitoring around query execution. A reviewer can then check whether the agent asked the right question before acting on the result.</p>
   </section>
   <nav><a href="../#finance">← Back to projects</a><a href="../streaming/">Real-Time Streaming →</a></nav>
 </main>

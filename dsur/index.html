@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="../cases/case.css">
-<script defer src="../cases/case.js"></script>
 <link rel="stylesheet" href="../demos.css">
 <script defer src="../demos.js"></script>
 </head>
@@ -31,59 +30,22 @@
       <h1>DSUR Automation Prototype</h1>
       <p>About 30 hours saved each month on regulatory reporting.</p>
       <p>I built a Python prototype to populate recurring sections of Development Safety Update Reports from structured data.</p>
-      <a class="demo" href="#pipeline">Trace a report ↓</a>
+      <a class="demo" href="#pipeline">See what changed ↓</a>
     </div>
     <div class="project-demo" data-project="dsur"></div>
   </section>
-  <section id="pipeline">
-    <h2>From data to draft</h2>
-    <p>Follow a recurring report section through the prototype. The example focuses on document preparation, leaving the regulatory assessment to the team.</p>
-    <div class="path" role="group" aria-label="DSUR Automation Prototype walkthrough">
-      <button aria-pressed="true">Collect<small>Source data</small></button>
-      <button aria-pressed="false">Map<small>Python</small></button>
-      <button aria-pressed="false">Populate<small>Templates</small></button>
-      <button aria-pressed="false">Review<small>Slate.js</small></button>
-      <button aria-pressed="false">Export<small>python-docx</small></button>
-    </div>
-    <div class="explanation">
-      <div aria-live="polite">
-        <article>
-          <h3>Start with structured inputs</h3>
-          <p>The regulatory affairs team repeatedly copied information into recurring report sections. I used the existing structured data as the starting point for the draft.</p>
-          <samp>Upstream data → report fields</samp>
-        </article>
-        <article hidden>
-          <h3>Match fields to sections</h3>
-          <p>Python maps source values to their places in the report. This separates the meaning of a field from the way it appears on the page.</p>
-          <samp>Source field → template field</samp>
-        </article>
-        <article hidden>
-          <h3>Reuse the recurring structure</h3>
-          <p>A template holds the repeated section layout. Each draft can reuse it while drawing its values from the current inputs.</p>
-          <samp>Template + current values</samp>
-        </article>
-        <article hidden>
-          <h3>Make the draft editable</h3>
-          <p>Slate.js provides an editing surface for reviewing and revising the generated text. A draft still needs the team’s judgment.</p>
-          <samp>Generated section → editable text</samp>
-        </article>
-        <article hidden>
-          <h3>Produce a Word document</h3>
-          <p>I used python-docx to create Word documents. Automating the recurring sections saved the regulatory affairs team about 30 hours of preparation each month.</p>
-          <samp>Reviewed sections → .docx</samp>
-        </article>
-      </div>
-      <button class="advance">Next step →</button>
-    </div>
-  </section>
-  <section class="decisions">
-    <h2>Engineering decisions</h2>
-    <div>
-      <h3>What should be automated?</h3>
-      <p>Recurring sections offer a clear place to save time. I focused on moving structured values into templates so reviewers could spend their attention on the content.</p>
-      <h3>Why keep Word output?</h3>
-      <p>An editable Word file lets the team continue reviewing the report after generation. The prototype handles preparation without requiring every later edit to happen in the app.</p>
-    </div>
+  <section id="pipeline" class="report-story">
+    <h2>Where I stopped automating</h2>
+    <p>The regulatory affairs team was copying structured data into recurring sections of Development Safety Update Reports. My challenge was to save that preparation time while giving reviewers a draft they could still change.</p>
+    <dl>
+      <dt>Source data</dt>
+      <dd>I mapped the existing fields to places in a Python template. The same section could take a different study identifier and participant count each time.</dd>
+      <dt>Editable draft</dt>
+      <dd>I used Slate.js so the team could revise the generated wording. The prototype filled in recurring text. The regulatory assessment stayed with the reviewers.</dd>
+      <dt>Word handoff</dt>
+      <dd>I used python-docx to produce an editable Word file so the team could keep working outside the prototype. The small browser demo above exports an RTF sample you can open in Word.</dd>
+    </dl>
+    <div class="impact"><strong>≈30 hours</strong><p>of preparation time saved each month for the regulatory affairs team.</p></div>
   </section>
   <nav><a href="../#dsur">← Back to projects</a><a href="../billsplitai/">BillSplitAI →</a></nav>
 </main>
