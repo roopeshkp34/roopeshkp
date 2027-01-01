@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Trade Finance Automation | Roopesh KP</title>
+<meta name="description" content="At ThoughtMinds, I designed a central coordinator for specialist agents and added controls that make database queries easier to review.">
+<meta name="theme-color" content="#06090b">
+<link rel="canonical" href="https://roopeshkp34.github.io/roopeshkp/finance/">
+<meta property="og:title" content="AI Trade Finance Automation | Roopesh KP">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roopeshkp34.github.io/roopeshkp/finance/">
+<meta property="og:image" content="https://roopeshkp34.github.io/roopeshkp/social-preview.png">
+<meta property="og:description" content="At ThoughtMinds, I designed a central coordinator for specialist agents and added controls that make database queries easier to review.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="../cases/case.css">
+<script defer src="../cases/case.js"></script>
+</head>
+<body class="engineering" style="--mint:#65ffd2">
+<header>
+  <a href="../#finance">← Selected work</a>
+  <a class="brand" href="../" aria-label="Roopesh KP home">RK<span>.</span></a>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <h1>AI Trade Finance Automation</h1>
+      <p>How can a reviewer trace an AI-assisted answer back to the query behind it?</p>
+      <p>At ThoughtMinds, I designed a central coordinator for specialist agents and added controls that make database queries easier to review.</p>
+      <a class="demo" href="#pipeline">Trace a review ↓</a>
+    </div>
+    <svg viewBox="0 0 600 480" class="case-art" aria-hidden="true">
+    <defs>
+      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
+        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
+      </pattern>
+      <g id="tile">
+        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
+        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
+      </g>
+    </defs>
+
+        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
+        <g transform="translate(300 250)">
+<g class="routes"><path d="M0 0L190 105"/><path d="M0 0L-190 105"/><path d="M0 0L190 -105"/><path d="M0 0L-190 -105"/></g><g transform="translate(190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g><g transform="translate(-190 -105) scale(.56)"><use href="#tile"/><path d="M-30 -6L0 -23L30 -6L0 11Z M-30 8L0 25L30 8"/></g>
+<use href="#tile" y="35"/><g class="lift"><use href="#tile"/><use href="#tile" y="-26"/>
+<path class="bright" d="M-44 -25L0 -50L44 -25L0 0Z M0 -50V0M-44 -25H44"/></g></g>
+      </svg>
+  </section>
+  <section id="pipeline">
+    <h2>A customer verification request</h2>
+    <p>This example shows how the pieces fit together, from routing a question to inspecting its supporting evidence.</p>
+    <div class="path" role="group" aria-label="AI Trade Finance Automation walkthrough">
+      <button aria-pressed="true">Request<small>KYC</small></button>
+      <button aria-pressed="false">Route<small>AutoGen</small></button>
+      <button aria-pressed="false">Retrieve<small>LangGraph</small></button>
+      <button aria-pressed="false">Query<small>MCP</small></button>
+      <button aria-pressed="false">Inspect<small>SQL audit</small></button>
+    </div>
+    <div class="explanation">
+      <div aria-live="polite">
+        <article>
+          <h3>Define the question</h3>
+          <p>A trade finance team needs to check a customer’s documents. Customer verification, potential fraud and customer support call for different kinds of information.</p>
+          <samp>Example · Which customer records need review?</samp>
+        </article>
+        <article hidden>
+          <h3>Choose a specialist</h3>
+          <p>I used a hub-and-spoke design so a coordinator can delegate the question to an agent with a specific role. A verification request goes to the KYC specialist.</p>
+          <samp>Coordinator → KYC agent</samp>
+        </article>
+        <article hidden>
+          <h3>Find the relevant context</h3>
+          <p>I built modular agents with LangGraph, LangChain and OpenAI. Retrieval gives an agent relevant source material to work with across multiple turns.</p>
+          <samp>Question + retrieved context</samp>
+        </article>
+        <article hidden>
+          <h3>Call a tool</h3>
+          <p>MCP connects the agent to tools. When an answer requires a database query, execution monitoring helps flag risky operations.</p>
+          <samp>Tool request → monitored query</samp>
+        </article>
+        <article hidden>
+          <h3>Review the evidence</h3>
+          <p>SQL audit trails and query explanations help reviewers inspect what the system asked the database and why. The agent supports the review process.</p>
+          <samp>Result + query history + explanation</samp>
+        </article>
+      </div>
+      <button class="advance">Next step →</button>
+    </div>
+  </section>
+  <section class="decisions">
+    <h2>Engineering decisions</h2>
+    <div>
+      <h3>Why a central coordinator?</h3>
+      <p>A single routing point makes the division of work explicit. It also makes routing a critical decision. A misclassified request can send a specialist the wrong task.</p>
+      <h3>What belongs in the audit trail?</h3>
+      <p>The final answer alone cannot tell a reviewer how the system queried the data. I added SQL history and explanations so the team can examine that step directly.</p>
+    </div>
+  </section>
+  <nav><a href="../#finance">← Back to projects</a><a href="../streaming/">Real-Time Streaming →</a></nav>
+</main>
+</body>
+</html>

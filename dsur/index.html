@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSUR Automation Prototype | Roopesh KP</title>
+<meta name="description" content="I built a Python prototype to populate recurring sections of Development Safety Update Reports from structured data.">
+<meta name="theme-color" content="#06090b">
+<link rel="canonical" href="https://roopeshkp34.github.io/roopeshkp/dsur/">
+<meta property="og:title" content="DSUR Automation Prototype | Roopesh KP">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roopeshkp34.github.io/roopeshkp/dsur/">
+<meta property="og:image" content="https://roopeshkp34.github.io/roopeshkp/social-preview.png">
+<meta property="og:description" content="I built a Python prototype to populate recurring sections of Development Safety Update Reports from structured data.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="../cases/case.css">
+<script defer src="../cases/case.js"></script>
+</head>
+<body class="engineering" style="--mint:#bab1ff">
+<header>
+  <a href="../#dsur">← Selected work</a>
+  <a class="brand" href="../" aria-label="Roopesh KP home">RK<span>.</span></a>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <h1>DSUR Automation Prototype</h1>
+      <p>About 30 hours saved each month on regulatory reporting.</p>
+      <p>I built a Python prototype to populate recurring sections of Development Safety Update Reports from structured data.</p>
+      <a class="demo" href="#pipeline">Trace a report ↓</a>
+    </div>
+    <svg viewBox="0 0 600 480" class="case-art" aria-hidden="true">
+    <defs>
+      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
+        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
+      </pattern>
+      <g id="tile">
+        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
+        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
+      </g>
+    </defs>
+
+        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
+        <g transform="translate(300 240) rotate(-14) skewX(8)">
+<rect class="glass" x="-125" y="-120" width="250" height="305" rx="16"/>
+<rect class="glass" x="-110" y="-140" width="250" height="305" rx="16"/>
+<g class="lift"><rect class="glass" x="-95" y="-160" width="250" height="305" rx="16"/>
+<path class="bright" d="M-60 -113H44M-60 -91H6"/>
+<path opacity=".5" stroke-width="6" d="M-60 -47H115M-60 -24H115M-60 -1H71M-60 62H14M-60 85H14"/>
+<circle cx="83" cy="77" r="35"/><path class="bright" d="M67 77l12 11 21 -24"/>
+<path class="scan bright" d="M-135 -85H195"/></g></g>
+      </svg>
+  </section>
+  <section id="pipeline">
+    <h2>From data to draft</h2>
+    <p>Follow a recurring report section through the prototype. The example focuses on document preparation, leaving the regulatory assessment to the team.</p>
+    <div class="path" role="group" aria-label="DSUR Automation Prototype walkthrough">
+      <button aria-pressed="true">Collect<small>Source data</small></button>
+      <button aria-pressed="false">Map<small>Python</small></button>
+      <button aria-pressed="false">Populate<small>Templates</small></button>
+      <button aria-pressed="false">Review<small>Slate.js</small></button>
+      <button aria-pressed="false">Export<small>python-docx</small></button>
+    </div>
+    <div class="explanation">
+      <div aria-live="polite">
+        <article>
+          <h3>Start with structured inputs</h3>
+          <p>The regulatory affairs team repeatedly copied information into recurring report sections. I used the existing structured data as the starting point for the draft.</p>
+          <samp>Upstream data → report fields</samp>
+        </article>
+        <article hidden>
+          <h3>Match fields to sections</h3>
+          <p>Python maps source values to their places in the report. This separates the meaning of a field from the way it appears on the page.</p>
+          <samp>Source field → template field</samp>
+        </article>
+        <article hidden>
+          <h3>Reuse the recurring structure</h3>
+          <p>A template holds the repeated section layout. Each draft can reuse it while drawing its values from the current inputs.</p>
+          <samp>Template + current values</samp>
+        </article>
+        <article hidden>
+          <h3>Make the draft editable</h3>
+          <p>Slate.js provides an editing surface for reviewing and revising the generated text. A draft still needs the team’s judgment.</p>
+          <samp>Generated section → editable text</samp>
+        </article>
+        <article hidden>
+          <h3>Produce a Word document</h3>
+          <p>I used python-docx to create Word documents. Automating the recurring sections saved the regulatory affairs team about 30 hours of preparation each month.</p>
+          <samp>Reviewed sections → .docx</samp>
+        </article>
+      </div>
+      <button class="advance">Next step →</button>
+    </div>
+  </section>
+  <section class="decisions">
+    <h2>Engineering decisions</h2>
+    <div>
+      <h3>What should be automated?</h3>
+      <p>Recurring sections offer a clear place to save time. I focused on moving structured values into templates so reviewers could spend their attention on the content.</p>
+      <h3>Why keep Word output?</h3>
+      <p>An editable Word file lets the team continue reviewing the report after generation. The prototype handles preparation without requiring every later edit to happen in the app.</p>
+    </div>
+  </section>
+  <nav><a href="../#dsur">← Back to projects</a><a href="../billsplitai/">BillSplitAI →</a></nav>
+</main>
+</body>
+</html>

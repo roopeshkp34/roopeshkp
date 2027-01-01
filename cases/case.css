@@ -54,3 +54,23 @@ samp { display:block; margin-top:21px; font:14px/1.6 var(--mono) }
   nav,.cover a { font-size:14px }
   .demo { padding:13px 15px; margin-right:8px }
 }
+.engineering { background: radial-gradient(ellipse 48vw 620px at 77% 320px,color-mix(in srgb,var(--mint) 13%,transparent),transparent),#06090b }
+.engineering h1 { font-size:clamp(42px,6vw,94px); text-wrap:balance }
+.engineering .cover { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+.case-art { width:100%; stroke:var(--mint); stroke-width:1.5; fill:none; mask-image:radial-gradient(ellipse,black 50%,transparent 73%) }
+.case-art .glass { fill:color-mix(in srgb,var(--mint) 10%,#080b0f) }
+.case-art .bright { stroke-width:5; filter:drop-shadow(0 0 8px var(--mint)) }
+.case-art .routes { stroke-width:3; stroke-dasharray:10 14 }
+@media (prefers-reduced-motion:no-preference) {
+  .case-art .routes { animation:signal 1s linear infinite }
+  .case-art .lift { animation:float 4s ease-in-out infinite alternate }
+  .case-art .scan { animation:scan 3s ease-in-out infinite alternate }
+  @keyframes signal { to { stroke-dashoffset:-48 } }
+  @keyframes float { to { transform:translateY(-18px) } }
+  @keyframes scan { to { transform:translateY(180px) } }
+}
+@media (max-width:850px) {
+  .engineering .cover { grid-template-columns:100%; gap:24px }
+  .case-art { max-height:42svh }
+  .engineering h1 { font-size:clamp(38px,10.6vw,70px) }
+}

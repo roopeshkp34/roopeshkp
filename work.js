@@ -1,6 +1,5 @@
 (() => {
   const panels = [...document.querySelectorAll('.work-panel')];
-  const dialogs = panels.map(panel => panel.querySelector('dialog'));
   // Sticky panels remain in the viewport even when a later panel covers them.
   let visible = false, pending = false;
   function animateVisiblePanels() {
@@ -33,33 +32,16 @@
   }
   window.addEventListener('resize', fitPanels);
   const sizes = new ResizeObserver(fitPanels);
-  function openCase(index) {
-    dialogs[index].showModal();
-    dialogs[index].scrollTop = 0;
-  }
   panels.forEach((panel, index) => {
     // Keyboard focus can move backwards into a panel hidden by the stack.
     panel.addEventListener('focusin', event => {
-      if (!event.target.matches(':focus-visible') || event.target.closest('dialog')) return;
+      if (!event.target.matches(':focus-visible')) return;
       const next = panels[index + 1];
       if (next && next.getBoundingClientRect().top < event.target.getBoundingClientRect().bottom) {
         panel.previousElementSibling.scrollIntoView({behavior: 'instant'});
       }
     });
     sizes.observe(panel);
-    if (!dialogs[index]) return;
-    panel.querySelector('.work-copy button').onclick = () => openCase(index);
-    panel.querySelector('.next-case').onclick = () => {
-      dialogs[index].close();
-      const next = (index + 1) % panels.length;
-      if (!dialogs[next]) {
-        location.assign(panels[next].querySelector('.case-link').href);
-        return;
-      }
-      panels[next].previousElementSibling.scrollIntoView({behavior: 'instant'});
-      panels[next].querySelector('.work-copy button').focus({preventScroll: true});
-      openCase(next);
-    };
   });
 })();
 

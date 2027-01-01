@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Data Streaming | Roopesh KP</title>
+<meta name="description" content="At GenPro Research, I built bidirectional updates with Tornado WebSockets and Socket.IO, and one-way streams with FastAPI and Server-Sent Events.">
+<meta name="theme-color" content="#06090b">
+<link rel="canonical" href="https://roopeshkp34.github.io/roopeshkp/streaming/">
+<meta property="og:title" content="Real-Time Data Streaming | Roopesh KP">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roopeshkp34.github.io/roopeshkp/streaming/">
+<meta property="og:image" content="https://roopeshkp34.github.io/roopeshkp/social-preview.png">
+<meta property="og:description" content="At GenPro Research, I built bidirectional updates with Tornado WebSockets and Socket.IO, and one-way streams with FastAPI and Server-Sent Events.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="../cases/case.css">
+<script defer src="../cases/case.js"></script>
+</head>
+<body class="engineering" style="--mint:#8bcfff">
+<header>
+  <a href="../#streaming">← Selected work</a>
+  <a class="brand" href="../" aria-label="Roopesh KP home">RK<span>.</span></a>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <h1>Real-Time Data Streaming</h1>
+      <p>When does a browser need a two-way conversation, and when should it just listen?</p>
+      <p>At GenPro Research, I built bidirectional updates with Tornado WebSockets and Socket.IO, and one-way streams with FastAPI and Server-Sent Events.</p>
+      <a class="demo" href="#pipeline">Compare the paths ↓</a>
+    </div>
+    <svg viewBox="0 0 600 480" class="case-art" aria-hidden="true">
+    <defs>
+      <pattern id="lattice" width="80" height="44" patternUnits="userSpaceOnUse">
+        <path d="M0 0L80 44M0 44L80 0" stroke="#ccdfff" opacity=".16"/>
+      </pattern>
+      <g id="tile">
+        <path fill="#0d181f" d="M-112 0V18L0 80L112 18V0L0 -62Z"/>
+        <path fill="#14252e" d="M-112 0L0 -62L112 0L0 62Z"/>
+      </g>
+    </defs>
+
+        <rect width="600" height="480" fill="url(#lattice)" stroke="none"/>
+        <g class="glass">
+          <rect x="96" y="97" width="408" height="126" rx="16"/>
+          <rect x="96" y="287" width="408" height="96" rx="16"/>
+        </g>
+        <path class="bright" d="M127 164h52l14 -24 22 51 24 -65 18 38h46l14 -24 22 51 24 -65 18 38h88"/>
+        <path class="routes" d="M210 223v64M256 287v-64M390 223v64"/>
+        <g fill="currentColor" stroke="none" font-size="20" text-anchor="middle">
+          <text x="232" y="342">WebSockets</text><text x="390" y="342">SSE</text>
+        </g>
+      </svg>
+  </section>
+  <section id="pipeline">
+    <h2>Two ways to deliver a live update</h2>
+    <p>Follow an example client connection. The WebSocket and SSE steps show alternative paths for different screens.</p>
+    <div class="path" role="group" aria-label="Real-Time Data Streaming walkthrough">
+      <button aria-pressed="true">Connect<small>Browser</small></button>
+      <button aria-pressed="false">Choose<small>Direction</small></button>
+      <button aria-pressed="false">Two-way<small>WebSockets</small></button>
+      <button aria-pressed="false">One-way<small>FastAPI + SSE</small></button>
+      <button aria-pressed="false">Render<small>Client</small></button>
+    </div>
+    <div class="explanation">
+      <div aria-live="polite">
+        <article>
+          <h3>Open a live view</h3>
+          <p>A browser needs updates as they happen. The first design question is whether the user also needs to send messages over the same connection.</p>
+          <samp>Browser → service</samp>
+        </article>
+        <article hidden>
+          <h3>Identify who sends events</h3>
+          <p>An interactive view sends and receives messages. A read-only feed only needs to receive them. That distinction determines the connection type.</p>
+          <samp>Two-way messages or one-way feed</samp>
+        </article>
+        <article hidden>
+          <h3>Exchange live messages</h3>
+          <p>I used Tornado WebSockets and Socket.IO for interactive views. Both the browser and the service can send updates over an open connection.</p>
+          <samp>Browser ↔ server</samp>
+        </article>
+        <article hidden>
+          <h3>Stream server events</h3>
+          <p>For a feed, I used FastAPI and Server-Sent Events. The browser opens an HTTP stream and receives events as they arrive.</p>
+          <samp>Browser ← server</samp>
+        </article>
+        <article hidden>
+          <h3>Update the view</h3>
+          <p>In either design the interface can apply an incoming update without waiting for the next polling interval. The difference is how the browser sends anything back.</p>
+          <samp>Incoming event → updated view</samp>
+        </article>
+      </div>
+      <button class="advance">Next step →</button>
+    </div>
+  </section>
+  <section class="decisions">
+    <h2>Engineering decisions</h2>
+    <div>
+      <h3>Why keep two approaches?</h3>
+      <p>WebSockets support frequent messages in both directions. SSE keeps a read-only feed on HTTP. If a user occasionally needs to submit a change, a separate HTTP request can handle it.</p>
+      <h3>What if the connection drops?</h3>
+      <p>A reconnect only restores the transport. A client that needs a complete history must also decide whether to request missed events or refresh its current state.</p>
+    </div>
+  </section>
+  <nav><a href="../#streaming">← Back to projects</a><a href="../dsur/">DSUR Automation →</a></nav>
+</main>
+</body>
+</html>
