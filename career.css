@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: 41% 53%;
   gap: 6%;
-  padding: clamp(70px,12svh,150px) 7vw;
+  padding: clamp(82px,12svh,150px) 7vw;
   font: 400 clamp(17px,1.35vw,22px)/1.55 var(--sans);
   align-items: start;
 }

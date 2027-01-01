@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#06090b"/>
+  <path d="M9 48V16h11c14 0 14 17 0 17H9m11 0 10 15M37 16v32m0-13 16-19M44 27l10 17" fill="none" stroke="#f3f4f6" stroke-width="5.8" stroke-linejoin="round"/>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      circle { animation: pulse 2s ease-in-out 2 }
+      @keyframes pulse { 50% { opacity: .4 } }
+    }
+  </style>
+  <circle cx="56" cy="50" r="4.6" fill="#65ffd2"/>
+</svg>

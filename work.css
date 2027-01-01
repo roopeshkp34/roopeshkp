@@ -15,7 +15,10 @@
 .work-panel nav { display: flex; margin-left: auto }
 .work-panel nav a { padding: 15px 3px; width: clamp(28px,4vw,76px) }
 .work-panel nav a::after { content: ''; display: block; height: 3px; background: #ffffff42 }
-.work-panel nav a:is([aria-current],:hover)::after { background: var(--accent) }
+.work-panel nav a[aria-current]::after { background: var(--accent) }
+@media (hover: hover) {
+  .work-panel nav a:not([aria-current]):hover::after { background: #ffffff99 }
+}
 .work-body {
   flex: 1; display: grid; grid-template-columns: 46% 54%;
   align-content: center; align-items: center;
@@ -130,3 +133,5 @@ body:has(dialog[open]) { overflow: hidden }
   .live-demo { margin-left: 10px; font-size: 14px }
   #splitspot + article .work-copy button { padding-inline: 14px; font-size: 14px }
 }
+/* Leave room for the section dock above the project switcher. */
+.work-panel { padding-top: max(78px,5svh) }

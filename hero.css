@@ -77,7 +77,7 @@ html { scroll-behavior: smooth }
 /* Let the last network strands recede behind the opening lines. */
 #about {
   position: relative;
-  padding: clamp(64px,12svh,150px) 8vw;
+  padding: clamp(82px,12svh,150px) 8vw;
   background: #06090b;
   color: #f3f4f6;
   font: 400 1rem var(--sans);

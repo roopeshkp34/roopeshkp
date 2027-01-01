@@ -82,3 +82,84 @@
   window.addEventListener('resize', schedule);
   motion.addEventListener('change', schedule);
 })();
+
+(() => {
+  const dock = document.querySelector('.dock');
+  const menu = dock.querySelector('button');
+  const line = document.querySelector('.reading-line');
+  const links = [...dock.querySelectorAll('#dock-links a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const compact = matchMedia('(max-width: 740px)');
+  dock.hidden = false;
+  let active, open = false, last = 0, pending = false, revealed = false;
+  function toggle(expanded) {
+    open = expanded;
+    menu.setAttribute('aria-expanded', expanded);
+    menu.textContent = expanded ? 'Close' : active?.textContent || 'Menu';
+    menu.setAttribute('aria-label',expanded ? 'Close navigation' : 'Open navigation, '+menu.textContent);
+  }
+  function render() {
+    pending = false;
+    const y = Math.max(0, scrollY);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const tops = sections.map(section => section.getBoundingClientRect().top);
+    const progress = max > 0 ? Math.min(1, y / max) : 0;
+    line.style.transform = 'scaleX(' + progress + ')';
+    const afterHero = tops[0] < innerHeight * .24;
+    const index = progress >= .999 ? links.length-1 :
+      Math.max(0, tops.findLastIndex(top => top <= innerHeight * .32));
+    if (active !== links[index]) {
+      active?.removeAttribute('aria-current');
+      active = links[index];
+      active.setAttribute('aria-current','location');
+      toggle(open);
+    }
+    if (!afterHero) {
+      if (open) toggle(false);
+      dock.inert = true;
+      revealed = false;
+    } else {
+      dock.inert = false;
+      if (open || y < last - 6 || progress >= .999 || last === 0) revealed = true;
+      else if (y > last + 12) revealed = false;
+    }
+    if (Math.abs(y-last)>12 || y === 0) last = y;
+    dock.classList.toggle('away', !revealed);
+  }
+  let settle;
+  function schedule() {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (!dock.inert) {
+        revealed = true;
+        dock.classList.remove('away');
+      }
+    }, 380);
+    if (!pending) requestAnimationFrame(render);
+    pending = true;
+  }
+  menu.onclick = () => toggle(!open);
+  dock.addEventListener('click', e => {
+    if (e.target.closest('a')) {
+      toggle(false);
+      if (e.detail) document.activeElement.blur();
+    }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (open && !dock.contains(e.target)) toggle(false);
+  });
+  dock.addEventListener('focusout', e => {
+    if (open && e.relatedTarget && !dock.contains(e.relatedTarget)) toggle(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (open && e.key === 'Escape') {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  compact.addEventListener('change', () => toggle(false));
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(document.querySelector('main'));
+  render();
+})();
