@@ -20,33 +20,51 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI } = Math;
   const tau = PI * 2;
-  const stars = Array.from({length: 460}, () => [Math.random(), Math.random(), Math.random()]);
-  // Wrap strands around a trefoil, using its tangent to orient each cross section.
-  const steps = 192;
-  const strands = Array.from({length: 48}, (_, j) => {
-    const radius = .57 + .12 * sin(j * 12.3);
-    return Array.from({length: steps}, (_, i) => {
-      const t = tau * i / steps;
-      // Offset each meridian so the strands fan out instead of folding together.
-      const latitude = t + j * 2.4;
-      const a = tau * j / 48 + t * 3;
-      const dx = cos(t) + 4*cos(2*t);
-      const dy = -sin(t) + 4*sin(2*t);
-      const dz = 3*cos(3*t);
-      const len = Math.hypot(dx,dy);
-      const slope = Math.atan2(dz,len);
-      const u = radius * cos(a), v = radius * sin(a);
-      return [
-        sin(t) + 2*sin(2*t) + (dy*u - dx*v*sin(slope))/len,
-        cos(t) - 2*cos(2*t) - (dx*u + dy*v*sin(slope))/len,
-        sin(3*t) + v*cos(slope),
-        cos(latitude)*cos(j*PI/48), sin(latitude), cos(latitude)*sin(j*PI/48)
-      ];
-    });
-  });
-
-  let w, h, narrow, pointerX = 0, pointerY = 0, yaw = 0, pitch = 0;
+  const controls = stage.querySelector('.traffic');
+  controls.hidden = false;
+  const [send, toggle, pause] = controls.querySelectorAll('button');
+  const status = controls.querySelector('output');
+  const nodes = [
+    ['Client',-.405,0], ['Balancer',-.151,0],
+    ['API A',.115,-.195], ['API B',.115,.195], ['Database',.4,0]
+  ];
+  const edges = [[0,1],[1,2],[1,3],[2,4],[3,4]];
+  const packets = [];
+  let selected;
+  let online = true, next = 2, paused = false, elapsed = 0, count = 0;
+  let w, h, narrow, size, centerX, centerY, pointerX = 0, pointerY = 0, yaw = 0, pitch = 0;
   let frame, visible = true, travel = 0;
+  function dispatch(manual = false) {
+    const server = online ? next : 2;
+    selected = server;
+    next = server === 2 ? 3 : 2;
+    count++;
+    // Give a manually launched request time to reach the database.
+    if (manual) elapsed = -1.45;
+    if (!paused && !reduced.matches) {
+      packets.push({server, age:0, manual});
+      if (packets.length > 14) packets.shift();
+    }
+    status.textContent = 'Simulated · #'+count+' → '+nodes[server][0];
+    request();
+  }
+  send.onclick = () => dispatch(true);
+  toggle.onclick = () => {
+    online = !online;
+    toggle.textContent = online ? 'Stop B' : 'Start B';
+    for (const packet of packets) {
+      if (!online && packet.server === 3 && packet.age < 2) packet.server = 2;
+    }
+    next = online ? 3 : 2;
+    dispatch(true);
+  };
+  pause.onclick = () => {
+    paused = !paused;
+    pause.textContent = paused ? '▷' : 'Ⅱ';
+    pause.setAttribute('aria-label',paused ? 'Resume traffic' : 'Pause traffic');
+    lastPaint = 0;
+    request();
+  };
   function request() {
     if (visible && !frame) frame = requestAnimationFrame(draw);
   }
@@ -54,111 +72,150 @@
     w = stage.clientWidth;
     h = stage.clientHeight;
     narrow = w/h <= .8;
+    centerX = w*(narrow ? .5 : .748);
+    centerY = h*(narrow ? .586 : h <= 480 ? .432 : .46);
+    size = Math.min(w*(narrow ? .94 : .47),h*(narrow ? .61 : .91));
+    controls.style.left = centerX+'px';
+    controls.style.top = (centerY+size*.265+28)+'px';
+    pause.hidden = reduced.matches;
     travel = Math.max(0, hero.offsetHeight - h);
     previousProgress = undefined;
     lastPaint = 0;
-
     const ratio = Math.min(devicePixelRatio, narrow ? 1.5 : 2, Math.sqrt(2400000 / (w*h)));
     canvas.width = w*ratio;
     canvas.height = h*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
     request();
   }
-  let previousProgress, lastPaint = 0, phase = 0;
+
+  // Draw each service on a stack of beveled plates, with a distinct glyph.
+  const icons = [
+    'M-11 -7H11V7H-11Z M-11 -3H11 M-4 11H4 M0 7V11',
+    'M-10 0H-1V-8H10M-1 0V8H10M6 -12L10 -8L6 -4M6 4L10 8L6 12',
+    'M-5 -7L-12 0L-5 7M5 -7L12 0L5 7M2 -9L-2 9',
+    'M-5 -7L-12 0L-5 7M5 -7L12 0L5 7M2 -9L-2 9',
+    'M-10 -7C-10 -13 10 -13 10 -7C10 -1 -10 -1 -10 -7V7C-10 13 10 13 10 7V-7M-10 0C-10 6 10 6 10 0'
+  ].map(path=>new Path2D(path));
+  const tile = new Path2D('M-37 0L0 -21L37 0L0 21Z');
+  function service(i,x,y,active) {
+    const offline = i===3 && !online;
+    const color = offline ? '#efaa8a' : active ? '#73ffda' : '#a5c7cc';
+    const scale = Math.max(.72,size/545);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(scale,scale);
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.lineWidth = 1.2;
+    for (let k=i===4 ? 3 : 2;k>=0;k--) {
+      ctx.save();
+      ctx.translate(0,k*6-7);
+      ctx.fillStyle = k ? '#08171c' : active ? '#12483f' : '#10242b';
+      ctx.strokeStyle = k ? active ? '#339582' : '#37565f' : color;
+      ctx.fill(tile);
+      ctx.stroke(tile);
+      ctx.restore();
+    }
+    ctx.translate(0,-7);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.stroke(icons[i]);
+    ctx.restore();
+    ctx.fillStyle = color;
+    ctx.font = '500 '+Math.max(11,Math.min(16,size*.024))+'px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(offline ? 'B offline' : nodes[i][0],x,y+scale*36+11);
+  }
+
+  let previousProgress, lastPaint = 0;
   function draw(now) {
     frame = null;
-    const still = reduced.matches;
-    if (!still && (!travel || scrollY < travel)) request();
-
-    const p = !still && travel > 0 ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
-
-    const target = p < 1 ? orb.getBoundingClientRect() : null;
-    const zoom = p*p;
-    const morph = zoom*(3-2*p);
+    const moving = !reduced.matches && !paused;
+    const p = !reduced.matches && travel ? Math.min(1, Math.max(0,scrollY/travel)) : 0;
+    const morph = p*p*(3-2*p);
+    const fade = Math.max(0,1-p*3);
     if (p !== previousProgress) {
       previousProgress = p;
-      intro.style.transform = 'scale(' + (1+zoom*3) + ')';
+      intro.style.transform = 'scale(' + (1+p*p*3) + ')';
       intro.style.opacity = Math.max(0,1-p*1.9);
       baseline.style.opacity = Math.max(0,1-p*4);
       baseline.inert = p > .25;
-      const appear = travel && !still ? Math.min(1, Math.max(0,(p-.6)/.32)) : 1;
+      controls.inert = p > .22;
+      controls.style.opacity = fade;
+      const appear = travel && !reduced.matches ? Math.min(1, Math.max(0,(p-.6)/.32)) : 1;
       ecosystem.style.opacity = appear;
       ecosystem.inert = appear < .1;
       canvas.style.opacity = Math.min(1, (1-p)*4);
     }
     if (p === 1) return;
-    if (!still && lastPaint) phase += Math.min(now - lastPaint, 50) / 1000;
-    const t = still ? 0 : phase;
+    const dt = moving && lastPaint ? Math.min(now-lastPaint,60)/620 : 0;
     lastPaint = now;
-    const turn = p;
-    yaw += (pointerX-yaw)*.06;
-    pitch += (pointerY-pitch)*.06;
-    const angle = .24 + .21*sin(t*.35) + yaw + turn*1.6;
-    const tilt = .38 + .16*sin(t*.29) + pitch;
-    // Each strand opens into a meridian. Aim at the actual About layout,
-    // including its stacked position on phones, so reversing scroll retraces it.
-    const spread = sin(PI*morph);
-    const scale = Math.min(w*(narrow ? .122 : .065), h*(narrow ? .062 : .106))*(1+.55*spread);
-    const cx = w*(narrow ? .5 : .74)*(1-morph) + (target.left+target.width/2)*morph;
-    const cy = h*(narrow ? .665 : .51)*(1-morph) + (target.top+target.height/2)*morph;
-    const radius = target.width*.43*(1+.44*spread);
+    if (moving) request();
+    elapsed += dt;
+    if (elapsed >= 1.55) {
+      elapsed -= 1.55;
+      dispatch();
+    }
+    for (const packet of packets) packet.age += dt;
+    while (packets.length && packets[0].age>=3) packets.shift();
+    yaw += (pointerX-yaw)*.08;
+    pitch += (pointerY-pitch)*.08;
+    const target = orb.getBoundingClientRect();
+    const cx = centerX*(1-morph)+(target.left+target.width/2)*morph;
+    const cy = centerY*(1-morph)+(target.top+target.height/2)*morph;
+    const radius = target.width*.43;
     ctx.clearRect(0,0,w,h);
     ctx.save();
     ctx.translate(cx,cy);
-    ctx.fillStyle = '#a2ffe5';
-    for (const [x,y,r] of stars) {
-      ctx.globalAlpha = r*.55;
-      ctx.fillRect((x-.5)*scale*11,(y-.5)*scale*10,1.6*r,1.6*r);
+    const points = nodes.map(([,x,y],i)=>[size*x+yaw*(i+1),size*y+pitch*(i+1)]);
+
+    // Interpolate the same points for both the wires and moving requests.
+    function point(edge,u) {
+      const [a,b] = edges[edge];
+      const [x,y] = points[a], [endX,endY] = points[b];
+      const t = u*tau, angle = edge*PI/edges.length;
+      const sx = cos(t)*cos(angle), sy = sin(t)*.98-cos(t)*sin(angle)*.2;
+      return [
+        (x+(endX-x)*u)*(1-morph)+(sx*.984+sy*.179)*radius*morph,
+        (y+(endY-y)*u*u*(3-2*u))*(1-morph)+(sy*.984-sx*.179)*radius*morph
+      ];
     }
-    ctx.rotate((-.37 + .13*sin(t*.3) + turn)*(1-morph) - .18*morph);
-    ctx.globalCompositeOperation = 'lighter';
-    const glow = ctx.createRadialGradient(0,0,0,0,0,scale*4);
-    glow.addColorStop(0,'#10665b');
-    glow.addColorStop(1,'#00202100');
-    ctx.globalAlpha = .21;
-    ctx.fillStyle = glow;
-    ctx.fillRect(-4*scale,-4*scale,8*scale,8*scale);
-    const ca=cos(angle), sa=sin(angle), ct=cos(tilt), st=sin(tilt);
-    const stride = narrow ? 2 : 1;
-    for (let j=0; j<strands.length; j+=stride) {
-      const strand = strands[j];
-      ctx.strokeStyle = j%5 ? '#39eabd' : '#90eafa';
-      ctx.fillStyle = '#acffef';
-      ctx.lineWidth = j%8 ? .65 : 1.1;
-      const pulse = Math.floor((t*20+j*17)%steps);
-      for (let i=0; i<=steps; i++) {
-        const [x,y,z,sx,sy,sz] = strand[i%steps];
-        const depth = z*ca-x*sa;
-        const d = depth*ct+y*st;
-        const k = scale*10/(10-d);
-        const X = (x*ca+z*sa)*k*(1-morph) + sx*radius*morph;
-        const Y = (y*ct-depth*st)*k*(1-morph) + (sy*.98-sz*.2)*radius*morph;
-        if (i) ctx.lineTo(X,Y);
-        if (i%12===0) {
-          ctx.globalAlpha = (.28+.07*d)*(j%8 ? 1 : 2)*(1-.96*spread);
-          if (i) ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(X,Y);
-        }
-        if (i%4===0) {
-          ctx.globalAlpha = .46+.15*d+.17*spread;
-          ctx.fillRect(X,Y,1.35+spread,1.35+spread);
-        }
-        if (j%6===0 && i===pulse) {
-          ctx.globalAlpha = .95;
-          ctx.fillRect(X-1.6,Y-1.6,3.2,3.2);
-          ctx.globalAlpha = .16;
-          ctx.fillRect(X-4,Y-4,8,8);
-        }
+    edges.forEach(([a,b],i)=>{
+      const disabled = !online && (a===3 || b===3);
+      const lit = i===0 || a===selected || b===selected;
+      ctx.globalAlpha = (disabled ? .23 : lit ? .88 : .5)*(1-morph*.45);
+      ctx.setLineDash(disabled ? [4,6] : []);
+      ctx.strokeStyle = lit ? '#63e6c2' : '#70abc2';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for(let j=0;j<=80;j++) ctx.lineTo(...point(i,j/80));
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    for (const packet of packets) {
+      if (reduced.matches) break;
+      const leg = Math.floor(packet.age);
+      const edge = leg===0 ? 0 : packet.server-1+(leg-1)*2;
+      const u = packet.age-leg;
+      for(let j=10;j>=0;j--) {
+        const [x,y] = point(edge,Math.max(0,u-j*.013));
+        ctx.globalAlpha = 1-j/11;
+        ctx.fillStyle = packet.manual ? '#ffcd95' : '#89ffdb';
+        ctx.beginPath();
+        ctx.arc(x,y,j ? 2 : packet.manual ? 5 : 3.5,0,tau);
+        ctx.fill();
       }
     }
+    ctx.globalAlpha = fade;
+    if (fade) points.forEach(([x,y],i)=>service(i,x,y,i !== 2 && i !== 3 || i === selected));
     ctx.restore();
   }
   stage.addEventListener('pointermove', e => {
-    if (reduced.matches || e.pointerType !== 'mouse') return;
-    pointerX = (e.clientX/w-.5)*.55;
-    pointerY = (e.clientY/h-.5)*.45;
+    if (reduced.matches || paused || e.pointerType !== 'mouse') return;
+    pointerX = (e.clientX/w-.5)*3;
+    pointerY = (e.clientY/h-.5)*3;
   });
+  stage.addEventListener('pointerleave',()=>{ pointerX = pointerY = 0; });
   reduced.addEventListener('change', () => {
     yaw = pitch = pointerX = pointerY = 0;
     resize();
@@ -179,6 +236,7 @@
     request();
   }).observe(hero);
   resize();
+  dispatch();
 })();
 
 // Drive the handoff and reading highlight directly from the scroll position.

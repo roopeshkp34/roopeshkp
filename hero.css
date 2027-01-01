@@ -190,3 +190,36 @@ html { scroll-behavior: smooth }
   .talk { padding: 7px 12px }
   .baseline { font-size: 10px }
 }
+
+.traffic {
+  position:absolute; transform:translateX(-50%); text-align:center;
+  font: 12px var(--mono); white-space:nowrap;
+}
+.traffic output { color:#aac5c2; display:block; margin-bottom:8px }
+.traffic div { display:flex; justify-content:center; gap:6px }
+.traffic button { padding:0 13px; height:42px; min-width:42px; border:1px solid #395253; border-radius:8px }
+.traffic button:first-child { color:var(--mint); border-color:#408773 }
+.traffic button:hover { background:#14312f }
+@media(max-width:850px),(max-height:600px){
+  .traffic { font-size:11px }
+  .traffic button { padding:0 9px; height:38px; min-width:38px }
+}
+@media(prefers-reduced-motion:no-preference){
+  .rk-opening .traffic { animation:reveal-details .6s ease-out .3s backwards }
+}
+@media(max-height:480px) and (orientation:landscape){
+  .traffic { display:flex; align-items:center; gap:8px }
+  .traffic output { margin:0; font-size:10px }
+  .traffic button { min-width:32px; padding-inline:7px }
+}
+@media(max-width:690px) and (orientation:landscape) and (max-height:480px){
+  .traffic output { position:absolute; top:100%; left:0 }
+  .identity p { font-size:3vw }
+  .identity div { font-size:11px }
+  .baseline a { font-size:0 }
+}
+@media(max-width:355px){
+  .baseline a { font-size:0 }
+  .identity p { font-size:20px }
+  .identity div { font-size:13px }
+}
