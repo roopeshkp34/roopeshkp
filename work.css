@@ -4,9 +4,8 @@
   min-height: 100svh;
   display: flex; flex-direction: column;
   padding: 5svh 7vw;
-  background: radial-gradient(ellipse at 75% 55%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 48%), #080b0f;
+  background: #080b0f;
   border-top: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
-  box-shadow: 0 -30px 70px #0006;
 }
 .work-panel header {
   display: flex; align-items: center; gap: 24px;
@@ -30,16 +29,15 @@
 .work-panel p { color: #c3cbd3; line-height: 1.55; max-width: 42ch; margin: 1.5em 0 1em }
 .work-copy { font-size: clamp(17px,1.4vw,24px) }
 .work-panel small { display: block; font: 400 clamp(12px,.9vw,16px)/1.8 var(--mono); color: #abb7c2 }
-.work-panel :is(button:where(.receipt *), .case-link) {
+.work-panel .case-link {
   cursor: pointer; font: 600 16px var(--sans); background: var(--accent);
-  border: none; border-radius: 40px; color: #080b0f; padding: 14px 22px; margin-top: 4svh;
+  border: none; border-radius: 8px; color: #080b0f; padding: 14px 22px; margin-top: 4svh;
 }
-.work-panel :is(button:where(.receipt *), .case-link) span { margin-left: 18px }
-.work-panel :is(button:where(.receipt *), .case-link):hover { background: white }
+.work-panel .case-link span { margin-left: 18px }
+.work-panel .case-link:hover { background: white }
 .work-art {
   grid-area: 1 / 2 / 3 / 3; width: 100%; max-height: 75svh;
   stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linejoin: round;
-  mask-image: radial-gradient(ellipse, black 52%, transparent 73%);
 }
 @media (max-width: 760px) {
   .work-panel { padding: 3svh 6vw 5svh }
@@ -63,8 +61,7 @@
 .live-demo { color: var(--accent); margin-left: 1.2em; font-size: 16px; white-space: nowrap }
 .live-demo:hover { color: white; text-decoration: underline }
 .split-demo {
-  display: grid; place-items: center; mask-image: none;
-  background: radial-gradient(ellipse closest-side,#ffb78120,transparent);
+  display: grid; grid-template-columns: minmax(0,1fr); place-items: center;
   height: auto; max-height: none; padding: 16px 0;
 }
 .receipt {
@@ -72,7 +69,6 @@
   font: 14px/1.6 var(--mono); background: #fff5e6;
   clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
   border-block: 6px dotted #221810;
-  box-shadow: inset 0 0 18px #a8631b18;
 }
 .receipt-head,.items div,.total,.people,.receipt output {
   display: flex; align-items: center; justify-content: space-between;
@@ -81,15 +77,15 @@
 .receipt-head span { font: 12px var(--mono); letter-spacing: normal }
 .items { position: relative; padding: 18px 0; margin: 14px 0; border-block: 1px dashed #9e8f78 }
 .people { margin: 24px 0 12px; gap: 4px }
-.receipt button { background: transparent; color: inherit; font-size: 14px; padding: 10px 0; margin: 0; flex: 1; border: 1px solid #b6a897 }
-.receipt button[aria-pressed=true] { background: #241911; color: #fff5e6 }
+.receipt button { font: 600 14px var(--sans); border-radius: 6px; background: transparent; color: inherit; padding: 10px 0; margin: 0; flex: 1; border: 1px solid #b6a897 }
+.receipt button:hover, .receipt button[aria-pressed=true] { background: #241911; color: #fff5e6 }
 .receipt button:focus-visible { outline-color: #b84b00 }
 .receipt output { justify-content: space-around; font-weight: 600; font-size: 16px }
 .receipt .rescan { display: block; margin: 12px auto 0; padding: 6px 12px; border: none }
 @media (prefers-reduced-motion: no-preference) {
   .scanning .items::after {
     content: ''; position: absolute; inset: 0 -10px auto; height: 2px;
-    background: #f06a10; box-shadow: 0 0 12px #f06a10; animation: read-bill .95s ease-in-out forwards;
+    background: #f06a10; animation: read-bill .95s ease-in-out forwards;
   }
   .scanning .items div, .receipt output span { animation: receipt-in .33s ease-out both }
   .scanning .items div:nth-child(2) { animation-delay: .26s }
@@ -104,6 +100,7 @@
   .receipt-head,.total { font-size: 21px }
   .people { margin: 10px 0 5px }
   .receipt .rescan { margin-top: 2px }
+  .receipt button { font-size: 12px }
   .receipt output { font-size: 14px }
   .live-demo { margin-left: 10px; font-size: 14px }
   #billsplitai + article .work-copy .case-link { padding-inline: 14px; font-size: 14px }

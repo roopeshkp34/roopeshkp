@@ -17,15 +17,24 @@
   letter-spacing: -.065em;
   line-height: 1.05;
 }
-#skills {
-  background: radial-gradient(ellipse at 23% 60%,#0b2426,transparent 42%),#080b0f;
-  min-height: 95svh;
-  align-content: center;
+#skills { border-top:1px solid var(--rule) }
+.toolkit a {
+  display:grid; gap:4px; padding:22px 0; border-top:1px solid var(--rule);
 }
-.stack-visual svg { display: block; width: 100%; max-height: 54svh; margin: 3svh auto 0 }
-.stack-visual use { stroke: #517774; transform-box: fill-box }
-.stack-visual use.lit { stroke: var(--mint); filter: drop-shadow(0 0 9px #65ffd26b); transform: translateY(-18px) }
-.stack-visual use.above { transform: translateY(-28px) }
+.toolkit h3 { font-size:clamp(24px,2.3vw,40px); font-weight:500; letter-spacing:-.04em; margin:0; line-height:1.25 }
+.toolkit span { color:#b6c2ca }
+.toolkit small { margin-top:5px; font-size:.83em; color:var(--mint) }
+.toolkit small::after { content:" ↗" }
+.toolkit a[href^="#"] small::after { content:" ↓" }
+.toolkit a:is(:hover,:focus-visible) small { text-decoration:underline; text-underline-offset:4px }
+.toolkit details { border-block:1px solid var(--rule) }
+.toolkit summary { padding:18px 0 }
+.toolkit dl { margin:0 0 24px; display:grid; grid-template-columns:32% 1fr; gap:14px; font-size:.9em }
+.toolkit dd { margin:0; color:#b6c2ca }
+@media(max-width:560px) {
+  .toolkit dl { display:block }
+  .toolkit dt { margin-top:16px }
+}
 .career summary {
   cursor: pointer;
   list-style: none;
@@ -38,11 +47,6 @@
 .career summary::after { content: '+'; font: 300 24px var(--sans); color: var(--mint) }
 .career details[open] > summary::after { transform: rotate(45deg) }
 .career details[open] > summary, .career summary:hover { color: var(--mint) }
-.toolkit details { border-top: 1px solid var(--rule) }
-.toolkit details:last-child { border-bottom: 1px solid var(--rule) }
-.toolkit summary { font-size: clamp(23px,2.3vw,40px); letter-spacing: -.04em; padding: .55em 0 }
-.toolkit ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 7px }
-.toolkit li { font: 400 13px var(--mono); background: #152327; color: #cbf0e8; padding: 6px 10px; border-radius: 4px }
 .career p { color: #b6c2ca; margin: 1em 0 1.4em; max-width: 48ch }
 #experience { border-top: 1px solid var(--rule); background: #06090b }
 .career-heading { position: sticky; top: 13svh }
@@ -60,7 +64,7 @@
 }
 .current .period { color: var(--mint) }
 .visited .period::before { background: var(--mint) }
-.current .period::before { box-shadow: 0 0 0 6px #123b35,0 0 26px #65ffd299 }
+.current .period::before { box-shadow: 0 0 0 6px #123b35 }
 .timeline h3 { font-size: clamp(32px,3.65vw,74px); margin: .45em 0 .2em }
 .position { font-size: 1.12em; letter-spacing: -.03em }
 .timeline summary { width: fit-content; color: var(--mint); font-size: 16px }
@@ -68,14 +72,12 @@
 .timeline li { margin-bottom: .6em }
 .timeline li::marker { color: var(--mint) }
 @media (prefers-reduced-motion: no-preference) {
-  .stack-visual use, .career summary::after { transition: transform .45s ease, stroke .3s }
+  .career summary::after { transition: transform .2s ease }
   .career details[open] > :not(summary), .year.changed { animation: enter-career .38s ease-out }
   @keyframes enter-career { from { opacity: .3; transform: translateY(12px) } }
 }
 @media (max-width: 800px) {
   .career { grid-template-columns: 100%; gap: 36px; padding-inline: 6vw }
-  .stack-visual { display: flex; align-items: center; justify-content: space-between }
-  .stack-visual svg { width: 46%; max-height: 190px; margin: 0 }
   .career-heading { position: static }
   .year { display: none }
   .timeline article { padding-bottom: 75px }

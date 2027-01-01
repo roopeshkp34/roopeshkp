@@ -1,10 +1,10 @@
 #architecture [hidden] { display:none }
 .lab-switch {
   display:inline-flex; margin:32px 0 44px; padding:4px;
-  border:1px solid #283638; border-radius:30px; background:#0b1115;
+  border:1px solid #283638; border-radius:10px; background:#0b1115;
 }
 .lab-switch button, .lab-actions button {
-  border-radius:28px; min-height:44px; padding:10px 20px; font-size:16px; font-weight:500;
+  border-radius:7px; min-height:44px; padding:10px 20px; font-size:16px; font-weight:500;
 }
 .lab-switch button { color:#b4c0c6 }
 .lab-switch [aria-pressed=true] { color:var(--mint); background:#16332f }
@@ -21,7 +21,7 @@
 #lab-guide, #lab-result { color:#b8c6cd; font-size:clamp(16px,1.22vw,21px); line-height:1.5 }
 #lab-guide { margin:1.4em 0 0 }
 .lab-console {
-  background:radial-gradient(ellipse at 50% 36%,#0d2929,transparent 58%),#0a1014;
+  background:#0a1014;
   border:1px solid #294142; border-radius:20px; padding:10px 4% 22px;
   min-width:0;
 }

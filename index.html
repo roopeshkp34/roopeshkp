@@ -163,10 +163,9 @@
 </section>
 
 <section id="stats" aria-label="Career highlights">
-  <a href="#experience"><strong>6</strong>Years in engineering</a>
-  <a href="#experience"><strong>4</strong>Companies</a>
-  <a href="#genpro"><strong>50<span>%</span></strong>Less time to deploy</a>
-  <a href="#dsur"><strong>≈30<span>h</span></strong>Saved monthly on reports</a>
+  <a href="#experience"><strong>6 years</strong>Building Python backends</a>
+  <a href="#genpro"><strong>50%</strong>Less time to deploy at GenPro</a>
+  <a href="dsur/"><strong>≈30 hours</strong>Saved each month on safety reports</a>
 </section>
 
 
@@ -245,72 +244,38 @@
 </section>
 
 <section class="career" id="skills" aria-labelledby="skills-title">
-  <div class="stack-visual">
-    <h2 id="skills-title">Skills</h2>
-    <svg viewBox="0 0 480 420" aria-hidden="true">
-      <defs>
-        <linearGradient id="surface" x2="1" y2="1">
-          <stop stop-color="#65ffd2" stop-opacity=".5"/>
-          <stop offset="1" stop-color="#65ffd2" stop-opacity=".06"/>
-        </linearGradient>
-        <g id="layer">
-          <path d="M48 0L240 92L432 0V12L240 104L48 12Z" fill="#10252a"/>
-          <path d="M48 0L240 -92L432 0L240 92Z" fill="#091116"/>
-          <path d="M48 0L240 -92L432 0L240 92Z" fill="url(#surface)" stroke="none"/>
-          <path d="M144 -46L336 46M144 46L336 -46M240 92V104" opacity=".55"/>
-          <path d="M75 19L98 30" stroke-width="3"/>
-        </g>
-      </defs>
-      <use href="#layer" y="305" data-index="5"/>
-      <use href="#layer" y="269" data-index="4"/>
-      <use href="#layer" y="233" data-index="3"/>
-      <use href="#layer" y="197" data-index="2"/>
-      <use href="#layer" y="161" data-index="1"/>
-      <use href="#layer" y="125" data-index="0"/>
-    </svg>
-  </div>
+  <h2 id="skills-title">Skills</h2>
   <div class="toolkit">
-    <details name="toolkit" open>
-      <summary>Languages</summary>
-      <div>
-        <ul><li>Python</li><li>Go</li><li>JavaScript</li><li>SQL</li><li>TypeScript</li></ul>
-        <p>I used Python to turn structured data into regulatory reports.</p>
-      </div>
-    </details>
-    <details name="toolkit">
-      <summary>Frameworks &amp; interfaces</summary>
-      <div>
-        <ul><li>Django</li><li>FastAPI</li><li>Flask</li><li>Tornado</li><li>GraphQL</li><li>Django REST Framework</li><li>React 19</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Streamlit</li></ul>
-        <p>I paired a React interface with an asynchronous FastAPI backend for BillSplitAI.</p>
-      </div>
-    </details>
-    <details name="toolkit">
-      <summary>Data &amp; storage</summary>
-      <div>
-        <ul><li>PostgreSQL</li><li>PostGIS</li><li>GeoAlchemy</li><li>SQLite</li><li>Vector databases</li><li>Redis</li><li>MongoDB</li><li>MySQL</li><li>SQLAlchemy</li><li>Alembic</li></ul>
-        <p>I used Redis locks to prevent duplicate API calls across services.</p>
-      </div>
-    </details>
-    <details name="toolkit">
-      <summary>Infrastructure</summary>
-      <div>
-        <ul><li>Docker</li><li>Docker Compose</li><li>AWS EC2</li><li>Azure Data Factory</li><li>Azure Log Analytics</li><li>Azure</li><li>Nginx</li><li>Traefik</li><li>Apache</li></ul>
-        <p>At GenPro Research, Docker and Compose cut deployment time by 50%.</p>
-      </div>
-    </details>
-    <details name="toolkit">
-      <summary>Async &amp; real-time</summary>
-      <div>
-        <ul><li>Celery</li><li>RabbitMQ</li><li>WebSocket</li><li>Socket.IO</li><li>SSE</li><li>Celery Canvas</li></ul>
-        <p>At ActionFi, Celery and RabbitMQ ran 15 workflows concurrently.</p>
-      </div>
-    </details>
-    <details name="toolkit">
-      <summary>AI &amp; machine learning</summary>
-      <div>
-        <ul><li>LangChain</li><li>LangGraph</li><li>AutoGen</li><li>MCP</li><li>OpenAI</li><li>Mistral AI</li><li>Google Gemini</li><li>Amazon Bedrock</li><li>Azure AI</li><li>RAG</li><li>Pandas</li><li>NumPy</li></ul>
-        <p>I use LangGraph to coordinate agents that retrieve information and call tools.</p>
-      </div>
+    <a href="billsplitai/">
+      <h3>Backend engineering</h3>
+      <span>Python, FastAPI, Django</span>
+      <small>BillSplitAI’s receipt processing</small>
+    </a>
+    <a href="streaming/">
+      <h3>Distributed systems</h3>
+      <span>Redis, Celery, RabbitMQ, WebSockets</span>
+      <small>Real-time streaming at GenPro</small>
+    </a>
+    <a href="finance/">
+      <h3>AI engineering</h3>
+      <span>LangGraph, AutoGen, MCP, RAG</span>
+      <small>Trade finance at ThoughtMinds</small>
+    </a>
+    <a href="#genpro">
+      <h3>Infrastructure &amp; data</h3>
+      <span>Docker, Azure, PostgreSQL</span>
+      <small>Container deployments at GenPro</small>
+    </a>
+    <details>
+      <summary>Other tools I’ve used</summary>
+      <dl>
+        <dt>Languages</dt><dd>Go, JavaScript, SQL, TypeScript</dd>
+        <dt>APIs &amp; messaging</dt><dd>Flask, Tornado, GraphQL, Django REST Framework, Socket.IO, SSE, Celery Canvas</dd>
+        <dt>Frontend</dt><dd>React, Tailwind CSS, Framer Motion, Streamlit</dd>
+        <dt>Storage</dt><dd>PostGIS, GeoAlchemy, SQLite, vector databases, MongoDB, MySQL, SQLAlchemy, Alembic</dd>
+        <dt>Deployment</dt><dd>Docker Compose, AWS EC2, Azure Data Factory, Azure Log Analytics, Nginx, Traefik, Apache</dd>
+        <dt>AI &amp; analysis</dt><dd>LangChain, OpenAI, Mistral AI, Google Gemini, Amazon Bedrock, Azure AI, Pandas, NumPy</dd>
+      </dl>
     </details>
   </div>
 </section>

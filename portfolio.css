@@ -11,28 +11,23 @@ button { cursor: pointer; font: inherit; color: inherit; background: none; borde
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px }
 ::selection { background: var(--mint); color: #06090b }
 #stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 0 7vw;
-  background: linear-gradient(#06090b,#080b0f);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:4vw;
+  margin:0 7vw; border-top:1px solid #263238;
 }
 #stats a {
-  position: relative;
-  padding: 5svh 0;
-  color: #bdc8cf;
-  font-size: clamp(15px,1.32vw,24px);
-  border-block: 1px solid #243137;
+  padding:clamp(32px,6vw,88px) 0; color:#bdc8cf;
+  font-size:clamp(15px,1.24vw,22px); line-height:1.45;
 }
-#stats strong { display: block; font-size: 6.5vw; line-height: 1.15; font-weight: 500; letter-spacing: -.075em; color: white; margin-bottom: 12px }
-#stats span, #stats a:hover, #contact h2 span { color: var(--mint) }
-#stats a::after {
-  content: ''; position: absolute; inset: auto 0 -1px; height: 2px;
-  background: var(--mint); transform: scaleX(0); transform-origin: left;
+#stats strong {
+  display:block; color:white; margin-bottom:10px;
+  font-weight:500; font-size:clamp(36px,4.8vw,88px); letter-spacing:-.065em; line-height:1.1;
 }
-#stats a:is(:hover,:focus-visible)::after { transform: scaleX(1) }
-#genpro { scroll-margin-top: 12svh }
+#stats a::after { content:" ↗"; color:var(--mint) }
+#stats a[href^="#"]::after { content:" ↓" }
+#stats a:is(:hover,:focus-visible) strong, #contact h2 span { color:var(--mint) }
+#stats, #genpro { scroll-margin-top: max(80px,12svh) }
 #architecture, #contact { padding: 13svh 7vw; position: relative }
-#architecture { background: linear-gradient(#080b0f,#06090b) }
+#architecture { background:#06090b }
 #architecture h2, #contact h2 { font-size: clamp(42px,6vw,116px); font-weight: 500; letter-spacing: -.065em; line-height: 1; margin: 0 }
 .architecture-body {
   display: grid; grid-template-columns: 40% 52%; gap: 8%; margin-top: 7svh;
@@ -50,18 +45,18 @@ button { cursor: pointer; font: inherit; color: inherit; background: none; borde
 .route-view { align-self: center }
 .route-nodes {
   display: grid; justify-items: center; gap: 48px; position: relative;
-  padding-block: 34px; background: radial-gradient(ellipse closest-side,#113339,transparent);
+  padding-block: 34px;
 }
 .route-nodes span {
   position: relative; min-width: 52%; text-align: center;
   padding: .8em; border: 1px solid #49706d; border-radius: 9px;
   color: #e8faf7; background: #0c171b; font: 400 clamp(14px,1.2vw,21px) var(--mono);
 }
-.route-nodes span:nth-child(2) { border-color: var(--mint); color: var(--mint); box-shadow: 0 0 42px #65ffd21f }
+.route-nodes span:nth-child(2) { border-color: var(--mint); color: var(--mint); }
 .route-nodes span + span::before, .route-nodes span + span::after {
   content: ''; position: absolute; left: 50%; width: 1px; height: 48px; bottom: 100%; background: #49706d;
 }
-.route-nodes span + span::after { width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint) }
+.route-nodes span + span::after { width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--mint); }
 .route-view p { margin: 0 auto; max-width: 43ch; min-height: 6.2em }
 #contact {
   display: flex; flex-direction: column; justify-content: center; min-height: 95svh;
@@ -86,9 +81,10 @@ button { cursor: pointer; font: inherit; color: inherit; background: none; borde
 .reach nav, footer { display: flex; gap: 3vw; margin-top: 5svh }
 footer { position: absolute; inset: auto 7vw 0; justify-content: space-between; padding: 24px 0; font: 13px var(--mono); border-top: 1px solid #263238 }
 @media (max-width: 760px) {
-  #stats { grid-template-columns: repeat(2,1fr); gap: 0 12px }
-  #stats strong { font-size: 12vw }
-  #stats a { padding-block: 24px; border-bottom: none }
+  #stats { grid-template-columns:1fr; gap:0 }
+  #stats a { display:grid; grid-template-columns:38% 1fr auto; gap:12px; align-items:center; padding:24px 0 }
+  #stats a+a { border-top:1px solid #263238 }
+  #stats strong { font-size:clamp(24px,7vw,42px); margin:0 }
   .architecture-body { grid-template-columns: 100%; gap: 12px; margin-top: 28px }
   .routes-menu button::after { content: '↓' }
   #architecture { padding-block: 9svh 5svh }
@@ -102,7 +98,6 @@ footer { position: absolute; inset: auto 7vw 0; justify-content: space-between; 
   .reach nav { justify-content: space-between; font-size: 16px }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #stats a::after { transition: transform .4s }
   .flowing .route-nodes span + span::after { animation: packet 2s ease-in infinite }
   .flowing .route-nodes span:last-child::after { animation-delay: 1s }
   @keyframes packet { 0% { transform: translateY(-34px); opacity: 0 } 15%,45% { opacity: 1 } 50%,100% { transform: translateY(0); opacity: 0 } }

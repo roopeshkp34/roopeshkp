@@ -1,17 +1,4 @@
 (() => {
-  const groups = [...document.querySelectorAll('.toolkit details')];
-  const layers = document.querySelectorAll('.stack-visual use');
-  function highlight() {
-    const selected = groups.findIndex(group => group.open);
-    for (const layer of layers) {
-      const index = Number(layer.dataset.index);
-      layer.classList.toggle('lit', index === selected);
-      layer.classList.toggle('above', index < selected);
-    }
-  }
-  groups.forEach(group => group.addEventListener('toggle', highlight));
-  highlight();
-
   const timeline = document.querySelector('.timeline');
   const track = timeline.querySelector('.track');
   const roles = [...timeline.querySelectorAll('article')];

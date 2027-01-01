@@ -39,10 +39,9 @@
     clearMessage = setTimeout(() => status.textContent = '', 3000);
   };
 
-  const stats = document.querySelector('#stats');
   const architecture = document.querySelector('#architecture');
   const contact = document.querySelector('#contact');
-  const sections = [stats, architecture, contact];
+  const sections = [architecture, contact];
   const visible = new Set();
   let frame;
   function update() {
@@ -51,17 +50,9 @@
       const top = section.getBoundingClientRect().top;
       const travel = Math.min(innerHeight * .65, section.offsetHeight);
       const progress = motion.matches ? Math.min(1, Math.max(0, (innerHeight - top) / travel)) : 1;
-      if (section === stats) {
-        [...stats.children].forEach((link, i) => {
-          const amount = Math.min(1, Math.max(0, progress * 2.2 - i * .15));
-          link.style.transform = 'translateY(' + (1 - amount) * 28 + 'px)';
-          link.style.opacity = .35 + .65 * amount;
-        });
-      } else {
-        const content = section === contact ? contact.querySelector('.reach') : architecture.querySelector('h2');
-        content.style.transform = 'translateY(' + (1 - progress) * 44 + 'px)';
-        content.style.opacity = .4 + .6 * progress;
-      }
+      const content = section === contact ? contact.querySelector('.reach') : architecture.querySelector('h2');
+      content.style.transform = 'translateY(' + (1 - progress) * 44 + 'px)';
+      content.style.opacity = .4 + .6 * progress;
     }
   }
   function schedule() {

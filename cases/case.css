@@ -1,4 +1,3 @@
-body { background: radial-gradient(ellipse 48vw 640px at 77% 320px,#0b3934,transparent),#06090b }
 main,header { width: min(86%,1280px); margin: auto }
 header,nav { display:flex; align-items:center; justify-content:space-between; padding: 32px 0; font-size:16px }
 .brand { font:bold 30px Arial; letter-spacing:-.1em }
@@ -13,7 +12,7 @@ h3 { font-weight:500; font-size:clamp(22px,2vw,30px); letter-spacing:-.035em }
 p { font-size:clamp(17px,1.42vw,21px); color:#b6c6cb; line-height:1.55; margin-top:16px; max-width:66ch }
 .cover p:first-of-type { color:white; font-size:clamp(24px,2.3vw,36px); line-height:1.2; letter-spacing:-.04em; margin-top:28px }
 .cover a, .advance { font-size:16px; font-weight:500 }
-.demo,.advance { display:inline-block; background:var(--mint); padding:14px 21px; border-radius:40px; color:#021f19; white-space:nowrap }
+.demo,.advance { display:inline-block; background:var(--mint); padding:14px 21px; border-radius:8px; color:#021f19; white-space:nowrap }
 .demo { margin:32px 16px 0 0 }
 .demo:hover,.advance:hover { background:white; color:#06090b }
 .screens { display:flex; align-items:flex-start; justify-content:center; gap:5% }
@@ -26,7 +25,7 @@ figcaption { text-align:center; margin-top:28px; font:12px var(--mono); color:#b
 .path small { display:block; color:#95b5b5; margin-top:6px; font:clamp(11px,1vw,14px) var(--mono) }
 .path button[aria-pressed=true],.path button:hover { border-color:var(--mint); background:#10312d; color:var(--mint) }
 .path button:not(:last-child)::after { content:''; position:absolute; top:50%; left:100%; width:19%; height:1px; background:#487773 }
-.path button[aria-pressed=true]:not(:last-child)::before { content:''; position:absolute; top:calc(50% - 3px); left:100%; width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 10px var(--mint); z-index:1 }
+.path button[aria-pressed=true]:not(:last-child)::before { content:''; position:absolute; top:calc(50% - 3px); left:100%; width:6px; height:6px; border-radius:50%; background:var(--mint);  z-index:1 }
 .explanation { display:flex; align-items:center; justify-content:space-between; gap:24px; background:#0a1417; padding:clamp(24px,3vw,48px); border-radius:14px }
 samp { display:block; margin-top:21px; font:14px/1.6 var(--mono) }
 .decisions { align-items:start; gap:0 }
@@ -54,7 +53,6 @@ samp { display:block; margin-top:21px; font:14px/1.6 var(--mono) }
   nav,.cover a { font-size:14px }
   .demo { padding:13px 15px; margin-right:8px }
 }
-.engineering { background: radial-gradient(ellipse 48vw 620px at 77% 320px,color-mix(in srgb,var(--mint) 13%,transparent),transparent),#06090b }
 .engineering h1 { font-size:clamp(42px,6vw,94px); text-wrap:balance }
 .engineering .cover { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
 @media (max-width:850px) {
