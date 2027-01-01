@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560">
+  <defs>
+    <radialGradient id="light" cx=".63" cy=".48" r=".7">
+      <stop stop-color="#b9ffeb"/><stop offset=".32" stop-color="#59daba"/>
+      <stop offset=".74" stop-color="#165358"/><stop offset="1" stop-color="#0a1b24"/>
+    </radialGradient>
+    <linearGradient id="shadow" x2=".96" y2=".42">
+      <stop stop-color="#07111c"/><stop offset=".78" stop-color="#10242b"/><stop offset="1" stop-color="#265056"/>
+    </linearGradient>
+    <pattern id="lines" width="480" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0H480" stroke="#d5fff5" stroke-opacity=".2"/>
+    </pattern>
+    <path id="profile" d="M-15 560Q-10 449 107 390L144 365Q164 333 144 290C92 175 145 99 235 100Q314 98 332 177L335 213Q333 221 345 240L358 260Q360 268 341 271L342 283L334 290L338 296L332 304Q333 330 313 333L279 333Q266 361 282 383L349 413Q428 448 453 560Z"/>
+    <clipPath id="cut"><use href="#profile"/></clipPath>
+  </defs>
+  <path fill="url(#light)" d="M0 0H480V560H0Z"/>
+  <g fill="none" stroke="#d6fff7" opacity=".42">
+    <circle cx="248" cy="231" r="168"/><circle cx="248" cy="231" r="175"/>
+    <path d="M0 231H480M248 0V560" stroke-dasharray="2 7"/>
+  </g>
+  <use href="#profile" fill="url(#shadow)"/>
+  <g clip-path="url(#cut)" fill="none" stroke="#72ebd0" stroke-opacity=".38">
+    <path d="M-12 427C96 255 228 450 268 216S425 175 529 65"/>
+    <g id="wave">
+      <path id="w" d="M-30 386C96 230 210 442 256 224S414 140 505 70"/>
+      <use href="#w" y="8"/><use href="#w" y="16"/><use href="#w" y="24"/>
+    </g>
+    <use href="#wave" y="32"/><use href="#wave" y="64"/><use href="#wave" y="96"/>
+    <use href="#wave" y="128"/><use href="#wave" y="160"/><use href="#wave" y="192"/>
+  </g>
+  <path fill="url(#lines)" d="M0 0H480V560H0Z"/>
+</svg>

@@ -111,14 +111,36 @@ html { scroll-behavior: smooth }
 .statement span { color: var(--mint) }
 .bio-details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
   gap: 7vw;
   color: #b4bfc5;
   font-size: clamp(17px,1.45vw,22px);
   line-height: 1.6;
   letter-spacing: -.015em;
 }
-.bio-details p { margin: 0 }
+.portrait { margin: 0 }
+.portrait-window { overflow: hidden; aspect-ratio: 6/7; position: relative }
+.portrait img {
+  display: block; position: absolute; width: 100%; height: 112%; top: -6%;
+  object-fit: cover; object-position: center 40%;
+}
+.portrait figcaption {
+  display: flex; justify-content: space-between; margin-top: 14px;
+  color: #f3f4f6; font: 12px var(--mono);
+}
+.portrait figcaption span { color: #abb7c2 }
+.bio-story h3 {
+  color: #f3f4f6; font-size: clamp(32px,3.6vw,58px);
+  line-height: 1.08; font-weight: 500; letter-spacing: -.055em; margin: 0;
+}
+.bio-story p { margin: 1.1em 0 0 }
+.bio-story a { color: var(--mint); text-decoration: underline; text-underline-offset: .18em }
+#about .bio-quote {
+  margin-top: clamp(56px,11svh,130px); max-width: 31ch; text-align: center;
+  font-size: clamp(28px,3.3vw,56px); line-height: 1.2; letter-spacing: -.045em;
+  text-wrap: balance;
+}
 .bio-details strong { color: white; font-weight: 500 }
 #about .bio-links {
   margin-top: 6svh;
@@ -130,7 +152,8 @@ html { scroll-behavior: smooth }
 .bio-links span { margin-left: 6px }
 @media (max-width: 700px) {
   #about { padding-inline: 6vw }
-  .bio-details { grid-template-columns: 1fr; gap: 18px }
+  .bio-details { grid-template-columns: 1fr; gap: 36px }
+  .portrait { width: min(100%, 410px); justify-self: center }
   .bio-links { font-size: 14px }
   .bio-heading h2, .bio-heading span { font-size: 12px }
 }

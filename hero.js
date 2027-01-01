@@ -182,27 +182,56 @@
   });
   statement.replaceChildren(...spans.flatMap(span => [span, ' ']));
   const clamp = x => Math.max(0, Math.min(x, 1));
-  let pending = false, previous = -1;
+  const portrait = about.querySelector('.portrait-window');
+  const photo = portrait.querySelector('img');
+  const passages = [...about.querySelectorAll('.bio-story > *, .bio-quote')];
+  const ease = value => 1 - (1 - clamp(value)) ** 3;
+  let pending = false, visible = false, previous = -1;
   function update() {
     pending = false;
-    const {top} = about.getBoundingClientRect();
     const height = window.innerHeight;
+    const {top} = about.getBoundingClientRect();
+    const frame = portrait.getBoundingClientRect();
+    // Use layout offsets so animated translations never affect the next frame.
+    const positions = passages.map(el => top + el.offsetTop);
     const progress = motion.matches ? clamp(1 - top / height) : 1;
-    if (progress === previous) return;
-    previous = progress;
-    about.style.setProperty('--veil', .85 * progress);
-    const read = clamp((progress - .09) / .85);
-    spans.forEach((span, i) => {
-      const light = clamp((read * (words.length + 3) - i) / 4);
-      span.style.opacity = .52 + .48 * light;
+    if (progress !== previous) {
+      previous = progress;
+      about.style.setProperty('--veil', .85 * progress);
+      const read = clamp((progress - .09) / .85);
+      spans.forEach((span, i) => {
+        const light = clamp((read * (words.length + 3) - i) / 4);
+        span.style.opacity = .52 + .48 * light;
+      });
+    }
+    if (motion.matches) {
+      const reveal = ease((height - frame.top) / (height * .75));
+      const drift = clamp((height - frame.top) / (height + frame.height));
+      portrait.style.clipPath = reveal === 1 ? '' : `inset(0 0 ${(1-reveal)*100}% 0)`;
+      photo.style.transform = `translateY(${(drift - .5)*9}%)`;
+      photo.style.filter = reveal === 1 ? '' : `grayscale(${1-reveal})`;
+    } else {
+      portrait.style.clipPath = photo.style.transform = photo.style.filter = '';
+    }
+    passages.forEach((el, i) => {
+      const amount = motion.matches ? ease((1.04 * height - positions[i]) / (.30 * height)) : 1;
+      el.style.opacity = amount;
+      el.style.transform = amount === 1 ? '' : `translateY(${(1-amount)*28}px)`;
     });
   }
   function schedule() {
-    if (!pending) requestAnimationFrame(update);
-    pending = true;
+    if (visible && !pending) {
+      requestAnimationFrame(update);
+      pending = true;
+    }
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }, {rootMargin: '120px'}).observe(about);
+  new ResizeObserver(schedule).observe(about);
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
-  motion.addEventListener('change', schedule);
+  motion.addEventListener('change', update);
   update();
 })();
