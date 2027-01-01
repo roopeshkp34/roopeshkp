@@ -30,12 +30,12 @@
 .work-panel p { color: #c3cbd3; line-height: 1.55; max-width: 42ch; margin: 1.5em 0 1em }
 .work-copy { font-size: clamp(17px,1.4vw,24px) }
 .work-panel small { display: block; font: 400 clamp(12px,.9vw,16px)/1.8 var(--mono); color: #abb7c2 }
-.work-panel button {
+.work-panel :is(button, .case-link) {
   cursor: pointer; font: 600 16px var(--sans); background: var(--accent);
   border: none; border-radius: 40px; color: #080b0f; padding: 14px 22px; margin-top: 4svh;
 }
-.work-panel button span { margin-left: 18px }
-.work-panel button:hover { background: white }
+.work-panel :is(button, .case-link) span { margin-left: 18px }
+.work-panel :is(button, .case-link):hover { background: white }
 .work-art {
   grid-area: 1 / 2 / 3 / 3; width: 100%; max-height: 75svh;
   stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linejoin: round;
@@ -74,7 +74,7 @@ body:has(dialog[open]) { overflow: hidden }
   .work-panel h2 { font-size: clamp(35px,10vw,58px) }
   .work-art { height: 34svh }
   .work-panel p { margin: 0 0 12px }
-  .work-copy button { margin-top: 22px }
+  .work-copy :is(button, .case-link) { margin-top: 22px }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 600px) {
   .work-panel { position: relative }
@@ -85,6 +85,7 @@ body:has(dialog[open]) { overflow: hidden }
 }
 
 /* Interactive sample receipt */
+.case-link { display: inline-block }
 .live-demo { color: var(--accent); margin-left: 1.2em; font-size: 16px; white-space: nowrap }
 .live-demo:hover { color: white; text-decoration: underline }
 .split-demo {
@@ -131,7 +132,7 @@ body:has(dialog[open]) { overflow: hidden }
   .receipt .rescan { margin-top: 2px }
   .receipt output { font-size: 14px }
   .live-demo { margin-left: 10px; font-size: 14px }
-  #splitspot + article .work-copy button { padding-inline: 14px; font-size: 14px }
+  #billsplitai + article .work-copy :is(button, .case-link) { padding-inline: 14px; font-size: 14px }
 }
 /* Leave room for the section dock above the project switcher. */
 .work-panel { padding-top: max(78px,5svh) }

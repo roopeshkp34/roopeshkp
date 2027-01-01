@@ -47,10 +47,15 @@
       }
     });
     sizes.observe(panel);
+    if (!dialogs[index]) return;
     panel.querySelector('.work-copy button').onclick = () => openCase(index);
     panel.querySelector('.next-case').onclick = () => {
       dialogs[index].close();
       const next = (index + 1) % panels.length;
+      if (!dialogs[next]) {
+        location.assign(panels[next].querySelector('.case-link').href);
+        return;
+      }
       panels[next].previousElementSibling.scrollIntoView({behavior: 'instant'});
       panels[next].querySelector('.work-copy button').focus({preventScroll: true});
       openCase(next);

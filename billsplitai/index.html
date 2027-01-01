@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillSplitAI — Receipt processing and exact bill splits | Roopesh KP</title>
+<meta name="description" content="Roopesh KP’s case study on building BillSplitAI with React, FastAPI, Gemini and MongoDB. Trace a receipt from photo to settlement.">
+<meta name="theme-color" content="#06090b">
+<link rel="canonical" href="https://roopeshkp34.github.io/roopeshkp/billsplitai/">
+<meta property="og:title" content="BillSplitAI — From receipt to repayment">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roopeshkp34.github.io/roopeshkp/billsplitai/">
+<meta property="og:image" content="https://roopeshkp34.github.io/roopeshkp/uploads/bills/launch.png">
+<meta property="og:description" content="An interactive look at how Roopesh KP built BillSplitAI.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="case.css">
+<script defer src="case.js"></script>
+</head>
+<body>
+<header>
+  <a href="../#billsplitai">← Selected work</a>
+  <a class="brand" href="../" aria-label="Roopesh KP home">RK<span>.</span></a>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <h1>BillSplitAI</h1>
+      <p>One receipt, three friends and a cent that won’t divide evenly.</p>
+      <p>I built a mobile-first app that reads a receipt, lets friends assign items and keeps track of who owes whom.</p>
+      <a class="demo" href="https://bill-splitter-dev.netlify.app/" target="_blank" rel="noopener">Open live demo ↗</a>
+      <a href="#pipeline">Trace a receipt ↓</a>
+    </div>
+    <figure>
+      <div class="screens">
+        <a href="../uploads/bills/launch.png"><img src="../uploads/bills/launch.png" width="412" height="900" alt="BillSplitAI launch screen with the message Scan bills. Split instantly."></a>
+        <a href="../uploads/bills/login.png"><img src="../uploads/bills/login.png" width="412" height="900" alt="BillSplitAI sign-in screen with email and Google options"></a>
+      </div>
+      <figcaption>Live demo · Launch and sign-in screens</figcaption>
+    </figure>
+  </section>
+  <section id="pipeline">
+    <h2>From photo to balance</h2>
+    <p>I built the React 19 and TypeScript interface, the asynchronous FastAPI backend and the MongoDB balance model. Select a step to follow a sample $23 café bill.</p>
+    <div class="path" role="group" aria-label="Receipt processing stages">
+      <button aria-pressed="true">Upload<small>React → FastAPI</small></button>
+      <button aria-pressed="false">Read text<small>OCR</small></button>
+      <button aria-pressed="false">Extract items<small>Gemini</small></button>
+      <button aria-pressed="false">Review &amp; split<small>React</small></button>
+      <button aria-pressed="false">Settle<small>MongoDB</small></button>
+    </div>
+    <div class="explanation">
+      <div aria-live="polite">
+        <article>
+          <h3>Start a background job</h3>
+          <p>FastAPI accepts the receipt photo and starts processing it. The app checks the job every two seconds so the user can see its status while the image is being read.</p>
+          <samp>receipt.jpg → PROCESSING</samp>
+        </article>
+        <article hidden>
+          <h3>Read the printed text</h3>
+          <p>Mistral or LlamaCloud performs optical character recognition. The result is text that still needs to be interpreted. For example, the first line contains both a quantity and a total.</p>
+          <samp>2 COFFEE 8.00 · SANDWICH 9.50 · CAKE 5.50</samp>
+        </article>
+        <article hidden>
+          <h3>Turn text into line items</h3>
+          <p>Gemini extracts item names, quantities and prices. Once extraction finishes, the interface can present individual entries for review.</p>
+          <samp>EXTRACTING → COMPLETED · 3 items · $23.00</samp>
+        </article>
+        <article hidden>
+          <h3>Let people check the result</h3>
+          <p>People review the items before assigning shares. They can split equally, by quantity or by percentage. An equal split here leaves two extra cents to distribute.</p>
+          <samp>$7.67 + $7.67 + $7.66 = $23.00</samp>
+        </article>
+        <article hidden>
+          <h3>Record what each friend owes</h3>
+          <p>If Alex pays the full bill and takes a $7.67 share, the other two friends owe Alex $7.67 and $7.66. I store a balance per pair in MongoDB, with a consistent key regardless of who paid.</p>
+          <samp>Outstanding balance · $15.33</samp>
+        </article>
+      </div>
+      <button class="advance">Next step →</button>
+    </div>
+  </section>
+  <section class="decisions">
+    <h2>Engineering decisions</h2>
+    <div>
+      <h3>Why poll every two seconds?</h3>
+      <p>The app only needs to know when a short job changes state. Polling keeps the client simple, at the cost of extra requests and a short delay before the result appears.</p>
+      <h3>What happens to the last cent?</h3>
+      <p>Rounding $23 ÷ 3 to $7.67 for everyone would charge one cent too much. I distribute the remaining cents across shares so the final sum matches the receipt.</p>
+      <h3>Why store a balance separately?</h3>
+      <p>Reading a pair’s current balance avoids replaying every past expense. The trade-off is keeping that balance in sync when someone pays back part of a debt, settles a single expense or pays in full.</p>
+    </div>
+  </section>
+  <nav><a href="../#billsplitai">← Back to projects</a><a href="../#finance">AI Trade Finance →</a></nav>
+</main>
+</body>
+</html>
