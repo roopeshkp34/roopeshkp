@@ -57,15 +57,19 @@ html { scroll-behavior: smooth }
   .baseline { font-size: 10px }
   .identity div { font-size: 14px }
 }
+#rk-particles {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .identity { animation: openName 1.1s cubic-bezier(.2,.75,.2,1) both }
-  .intro::before {
-    content: ''; position: absolute; top: 50%; width: 100%; height: 2px;
-    background: var(--mint); box-shadow: 0 0 16px var(--mint);
-    animation: trace .65s both;
+  .rk-opening .stage :is(.mast nav,.baseline,#network) {
+    opacity: var(--arrival,0) !important;
   }
-  @keyframes trace { from { transform: scaleX(0) } 70% { transform: scaleX(1) } to { opacity: 0 } }
-  @keyframes openName { 0%,34% { clip-path: inset(50% -10%) } to { clip-path: inset(-10%) } }
+  .rk-opening .identity {
+    opacity: var(--headline,0);
+    transform: translateY(calc((1 - var(--headline,0)) * 18px));
+  }
+  .rk-opening .mast .mark { opacity: var(--handoff,0) }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 480px) {
   html { scroll-behavior: auto }

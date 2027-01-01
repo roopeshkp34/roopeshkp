@@ -42,6 +42,16 @@
   }
 }
 </script>
+<script>
+  // Decide before first paint so the fully rendered hero never flashes first.
+  try {
+    if (!location.hash && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !localStorage.getItem('rk-intro-v1')) {
+      document.documentElement.classList.add('rk-opening');
+      setTimeout(() => { if (!document.getElementById('rk-particles')) document.documentElement.classList.remove('rk-opening'); }, 3000);
+    }
+  } catch { /* Storage unavailable: show the hero immediately. */ }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,6 +61,7 @@
 <script defer src="playground.js"></script>
 
 <link rel="stylesheet" href="hero.css">
+<script defer src="opening.js"></script>
 <script defer src="hero.js"></script>
 <link rel="stylesheet" href="work.css">
 <script defer src="work.js"></script>
