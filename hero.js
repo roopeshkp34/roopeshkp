@@ -477,6 +477,9 @@
   orb.onpointerdown = e => {
     if (!e.isPrimary) return;
     dragged = false;
+    // Leave touch gestures entirely to the browser, including diagonal swipes
+    // that start on a moving icon. Taps still use the native button click.
+    if (e.pointerType !== 'mouse') return;
     if (e.target === orb || e.target === canvas) orb.setPointerCapture(e.pointerId);
     drag = {x:e.clientX, angle, id:e.pointerId};
   };
