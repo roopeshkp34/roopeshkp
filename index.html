@@ -47,6 +47,8 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
 <script defer src="portfolio.js"></script>
+<link rel="stylesheet" href="playground.css">
+<script defer src="playground.js"></script>
 
 <link rel="stylesheet" href="hero.css">
 <script defer src="hero.js"></script>
@@ -396,7 +398,33 @@
 
 <section id="architecture" aria-labelledby="arch-title">
   <h2 id="arch-title">System architecture</h2>
-  <div class="architecture-body">
+  <div class="lab-switch" role="group" aria-label="Architecture view" hidden>
+    <button aria-pressed="true" aria-controls="playground">Playground</button>
+    <button aria-pressed="false" aria-controls="flows">Project flows</button>
+  </div>
+  <div id="playground" hidden>
+    <div class="lab-select">
+      <div role="group" aria-label="Engineering simulations">
+        <button aria-pressed="true">Load balancing</button>
+        <button aria-pressed="false">Rate limiting</button>
+        <button aria-pressed="false">Redis caching</button>
+        <button aria-pressed="false">Message queue</button>
+        <button aria-pressed="false">AI orchestration</button>
+      </div>
+      <p id="lab-guide"></p>
+    </div>
+    <div class="lab-console">
+      <div class="lab-head"><span>Browser simulation</span><button id="lab-reset">↺ Reset</button></div>
+      <svg id="lab-map" viewBox="0 0 600 286" role="img" aria-label="Request routing diagram"></svg>
+      <div class="lab-actions">
+        <button id="lab-run"></button>
+        <button id="lab-change"></button>
+      </div>
+      <div id="lab-metrics"></div>
+      <p id="lab-result" role="status"></p>
+    </div>
+  </div>
+  <div class="architecture-body" id="flows">
     <div>
       <p class="approach">I start with a user’s request, map the data it needs and decide what should happen if a dependency fails.</p>
       <div class="routes-menu" role="group" aria-label="Explore a system">
